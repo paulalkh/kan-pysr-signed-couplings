@@ -136,9 +136,7 @@ KAN Jacobian is encoder-space; eq/GT are physical. Agr% is signs.
   z←z        DIRECT         negative neg     88.9%  0.041   +0.883   +0.883   0.02
   PySR Eq.Acc mean=90.7%
 
-Wrote /Users/paulakordes/Documents/ThesisMSc/ProgrammingThesis/SourceCode/runs/phase3/paper1_segment_euler/lorenz_rossler_agr.csv
-
-======== GOODWIN MODES (rederive; do not write until this) ========
+======== GOODWIN MODES ========
   seed 0: M←M=FADES  M←R=FADES  P←R=FADES
   seed 1: M←M=FADES  M←R=FADES  P←R=FADES
   seed 2: M←M=DIRECT  M←R=FADES  P←R=FADES
