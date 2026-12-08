@@ -1,9 +1,6 @@
 """PySR fitting on forward finite differences.
 
-Presets (iterations in config.PYSR_ITERATIONS):
-  'benchmark'  200 iterations
-  'world3'     500 iterations
-
+The 'benchmark' preset uses 200 iterations (config.PYSR_ITERATIONS).
 A seeded fit is deterministic and single-threaded (config.PYSR_DETERMINISTIC).
 Do not import this module in the same process as kan_ode, assemble, or pipeline:
 PySR's juliacall backend conflicts with torch.

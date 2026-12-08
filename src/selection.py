@@ -1,24 +1,19 @@
 """Logic-guided equation selection from PySR Pareto fronts.
 
-  'benchmark'  structural checks only (self-dependence, zero-stability,
-               non-negativity); one Pareto front per variable;
-               sort by (n_fail, -score / complexity)
-  'world3'     structural and behavioral checks; Pareto fronts pooled
-               across PySR seeds; sort by (n_fail, complexity, loss)
+The 'benchmark' preset uses structural checks only (self-dependence,
+zero-stability, non-negativity), one Pareto front per variable, and
+sorts by (n_fail, -score / complexity).
 
 Candidates above max_complexity are discarded. A check that returns None
 does not count as a failure. This module does not import PySR or torch.
 """
 import sympy as sp
 
-from logic import check_equation_behavior
 import config
 
 PRESETS = {
-    'benchmark': dict(behavioral=False,
-                      sort_key=lambda c: (c['n_fail'], -c['score'] / max(c['complexity'], 1))),
-    'world3':    dict(behavioral=True,
-                      sort_key=lambda c: (c['n_fail'], c['complexity'], c['loss'])),
+    'benchmark': dict(
+        sort_key=lambda c: (c['n_fail'], -c['score'] / max(c['complexity'], 1))),
 }
 
 
@@ -54,13 +49,12 @@ def check_non_negativity(expr, var_idx, n_vars):
 
 
 def select_equation(fronts, name, var_idx, variable_names, preset,
-                    states=None, t=None, data_props=None,
                     max_complexity=config.MAX_COMPLEXITY,
                     skip_checks=()):
     """
     fronts : one PySR model, or {seed: PySR model} to pool several seeds
              (seeds are visited in sorted order, which fixes tie-breaking)
-    preset : 'benchmark' or 'world3' (the latter needs states, t, data_props)
+    preset : 'benchmark'
     Returns (expr, report); report['origin'] = {'seed', 'idx'} of the pick.
     """
     cfg = PRESETS[preset]
@@ -82,9 +76,6 @@ def select_equation(fronts, name, var_idx, variable_names, preset,
                 'zero_stable':  check_zero_stability(expr, var_idx, n_vars),
                 'non_negative': check_non_negativity(expr, var_idx, n_vars),
             }
-            if cfg['behavioral']:
-                checks.update(check_equation_behavior(
-                    expr, var_idx, name, variable_names, states, t, data_props))
             for k in skip_checks:
                 checks.pop(k, None)
             n_fail = sum(1 for v in checks.values() if v is False)

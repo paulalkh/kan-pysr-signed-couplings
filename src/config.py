@@ -2,7 +2,6 @@
 
 KAN_SEED = 0
 BENCHMARK_PYSR_SEED = 1000
-WORLD3_PYSR_SEEDS = (1000, 1001, 1002, 1003, 1004)
 
 # ── KAN-ODE ─────────────────────────────────────────────────
 KAN_GRID = 5                    # spline grid size
@@ -19,15 +18,12 @@ PYSR_COMMON = dict(binary_operators=["+", "-", "*", "/"],
                    unary_operators=["exp", "log"],
                    populations=20,
                    verbosity=0)
-PYSR_ITERATIONS = {'benchmark': 200, 'world3': 500}
+PYSR_ITERATIONS = {'benchmark': 200}
 # Seeded fits also run deterministic and single-threaded (PySR requirement).
 PYSR_DETERMINISTIC = dict(deterministic=True, procs=0, multithreading=False)
 
 # ── Equation selection ──────────────────────────────────────
 MAX_COMPLEXITY = 15
-BEHAVIOR_SIGN_AGREEMENT = 0.7   # min fraction of timesteps where predicted and
-                                # observed derivative signs agree
-BEHAVIOR_RANGE_FACTOR = 100.0   # max |predicted| / max |observed| derivative
 OSCILLATION_MIN_SIGN_CHANGES = 5  # data 'oscillates' if derivative changes sign >= 5 times
 
 SIGN_DEAD_ZONE = 0.05           # |J| <= 5% of coupling peak → dead zone
@@ -47,7 +43,6 @@ N_PHASES = 4                    # maximum windows before signature merge
 
 # ── Ground truth ────────────────────────────────────────────
 GT_REAL_FRACTION = 0.5          # a coupling is real if GT sign != 0 in > 50% of timesteps
-GT_PERTURBATION_EPS = 0.01      # relative perturbation for the World3 GT Jacobian
 
 # ── Arbiter evidence flags ───────────────────────────────────
 SIGN_AGREE_MIN = 0.5            # below this, DIRECT→UNRESOLVED (KAN vs eq conflict)
