@@ -1,0 +1,81 @@
+Knockout = counterfactual on the fitted PySR model, not the true ODE.
+Horizon: full trajectory (LV/SIR/Goodwin); 1 Lyapunov time (Lorenz 1.1, Rössler 14.3).
+Effect = mean|Δx_i| / std(x_i) on the window. Thresholds 0.1, 0.25, 0.5, 1.0.
+
+======== lv  horizon=full t_lyap=None  t=[0,14] n=141 ========
+  prey←prey        DIRECT       necessary      Δ=0.974  removing x0 changes oscillation mode (8→0 sign changes)
+  prey←predator    DIRECT       inconclusive   Δ=—  integration did not converge (mod:Required step size is less than spacing between numbers.)
+  predator←prey    DIRECT       necessary      Δ=0.962  removing x0 changes oscillation mode (8→0 sign changes)
+  predator←predator DIRECT       necessary      Δ=0.762  removing x1 changes oscillation mode (8→0 sign changes)
+  threshold sweep (label at 0.1 / 0.25 / 0.5 / 1.0):
+    prey←prey necessary      necessary      necessary      necessary     
+    prey←predator inconclusive   inconclusive   inconclusive   inconclusive  
+    predator←prey necessary      necessary      necessary      necessary     
+    predator←predator necessary      necessary      necessary      necessary     
+
+======== sir  horizon=full t_lyap=None  t=[0,50] n=200 ========
+  S←S              DIRECT       necessary      Δ=1.31  removing x0 causes 131% trajectory change (norm=std)
+  S←I              DIRECT       necessary      Δ=1.31  removing x1 causes 131% trajectory change (norm=std)
+  I←S              DIRECT       necessary      Δ=1.28  removing x0 causes 128% trajectory change (norm=std)
+  I←I              DIRECT       necessary      Δ=1.28  removing x1 causes 128% trajectory change (norm=std)
+  I←R              UNRESOLVED   inconclusive   Δ=—  term absent from equation
+  R←I              DIRECT_WEAK  necessary      Δ=1.06  removing x1 causes 106% trajectory change (norm=std)
+  R←R              UNRESOLVED   inconclusive   Δ=—  term absent from equation
+  threshold sweep (label at 0.1 / 0.25 / 0.5 / 1.0):
+    S←S    necessary      necessary      necessary      necessary     
+    S←I    necessary      necessary      necessary      necessary     
+    I←S    necessary      necessary      necessary      necessary     
+    I←I    necessary      necessary      necessary      necessary     
+    I←R    inconclusive   inconclusive   inconclusive   inconclusive  
+    R←I    necessary      necessary      necessary      necessary     
+    R←R    inconclusive   inconclusive   inconclusive   inconclusive  
+
+======== goodwin  horizon=full t_lyap=None  t=[0,100] n=200 ========
+  P←M              DIRECT       inconclusive   Δ=—  integration did not converge (mod:Required step size is less than spacing between numbers.)
+  P←P              DIRECT       necessary      Δ=11.5  removing x1 causes 1152% trajectory change (norm=std)
+  R←P              DIRECT       inconclusive   Δ=—  integration did not converge (mod:Required step size is less than spacing between numbers.)
+    R eq = 0.4995419*x1 - 0.100691296*x2
+    M eq = x0*(-0.63413644 + 0.7404615/x2)/x2  (1/R terms can blow up if Ṙ loses P)
+  R←R              DIRECT       necessary      Δ=10.2  removing x2 causes 1023% trajectory change (norm=std)
+  threshold sweep (label at 0.1 / 0.25 / 0.5 / 1.0):
+    P←M    inconclusive   inconclusive   inconclusive   inconclusive  
+    P←P    necessary      necessary      necessary      necessary     
+    R←P    inconclusive   inconclusive   inconclusive   inconclusive  
+    R←R    necessary      necessary      necessary      necessary     
+  Goodwin clip_min=traj_min [0.005206314654563319, 0.1036495372137666, 0.5] (1e-4 still inconclusive; R min on data is 0.5):
+    P←M              necessary      Δ=1.3  removing x0 causes 130% trajectory change (norm=std)
+    P←P              necessary      Δ=11.4  removing x1 causes 1135% trajectory change (norm=std)
+    R←P              necessary      Δ=1.83  removing x1 causes 183% trajectory change (norm=std)
+    R←R              necessary      Δ=10.1  removing x2 causes 1014% trajectory change (norm=std)
+
+======== lorenz  horizon=lyapunov t_lyap=1.1  t=[0,10] n=1000 ========
+  x←x              DIRECT       necessary      Δ=4.34  removing x0 changes oscillation mode (3→10 sign changes)
+  x←y              DIRECT       necessary      Δ=0.91  removing x1 causes 91% trajectory change (norm=std)
+  y←x              DIRECT       necessary      Δ=1.2  removing x0 causes 120% trajectory change (norm=std)
+  y←y              UNRESOLVED   dispensable    Δ=0.328  removing x1 has minimal effect (32.8% change, norm=std)
+  y←z              DIRECT       necessary      Δ=9.47e+04  removing x2 causes 9472412% trajectory change (norm=std)
+  z←x              DIRECT       necessary      Δ=1.14  removing x0 causes 114% trajectory change (norm=std)
+  z←y              DIRECT       necessary      Δ=1.14  removing x1 causes 114% trajectory change (norm=std)
+  z←z              DIRECT       necessary      Δ=1.81  removing x2 changes oscillation mode (3→8 sign changes)
+  threshold sweep (label at 0.1 / 0.25 / 0.5 / 1.0):
+    x←x    necessary      necessary      necessary      necessary     
+    x←y    necessary      necessary      necessary      dispensable   
+    y←x    necessary      necessary      necessary      necessary     
+    y←y    necessary      necessary      dispensable    dispensable   
+    y←z    necessary      necessary      necessary      necessary     
+    z←x    necessary      necessary      necessary      necessary     
+    z←y    necessary      necessary      necessary      necessary     
+    z←z    necessary      necessary      necessary      necessary     
+
+======== rossler  horizon=lyapunov t_lyap=14.3  t=[0,100] n=1000 ========
+  x←y              DIRECT_WEAK  necessary      Δ=0.842  removing x1 changes oscillation mode (5→3 sign changes)
+  x←z              DIRECT_WEAK  necessary      Δ=0.878  removing x2 causes 88% trajectory change (norm=std)
+  y←x              DIRECT       necessary      Δ=1.78  removing x0 causes 178% trajectory change (norm=std)
+  y←y              DIRECT       necessary      Δ=0.368  removing x1 changes oscillation mode (4→5 sign changes)
+  z←z              DIRECT       necessary      Δ=0.751  removing x2 changes oscillation mode (35→0 sign changes)
+  threshold sweep (label at 0.1 / 0.25 / 0.5 / 1.0):
+    x←y    necessary      necessary      necessary      necessary     
+    x←z    necessary      necessary      necessary      dispensable   
+    y←x    necessary      necessary      necessary      necessary     
+    y←y    necessary      necessary      necessary      necessary     
+    z←z    necessary      necessary      necessary      necessary     

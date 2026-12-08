@@ -1,0 +1,52 @@
+
+======== lorenz seed 0 Pareto (x, c<=15) ========
+  idx=0 c=1 has_self=False loss=1522 score=0  x1
+  idx=1 c=3 has_self=True loss=1422 score=0.03399  -x0 + x1
+  idx=2 c=5 has_self=True loss=5.96 score=2.737  (-x0 + x1)*9.97708
+  idx=3 c=7 has_self=True loss=4.707 score=0.118  x0*(-10.10929) + x1*9.968773
+  idx=4 c=9 has_self=True loss=4.577 score=0.01398  x1*9.964428 + (x0 - 0.037301417)*(-10.119146)
+  idx=5 c=11 has_self=True loss=0.01018 score=3.054  (x2 + 162.10141)*(-0.04986366)*x0 + x1*9.42899
+  idx=6 c=13 has_self=True loss=0.01017 score=0.000409  (x2 + 162.16556)*(-0.049848318)*x0 + (x1 + 0.00032932305)*9.429125
+  idx=7 c=14 has_self=True loss=0.00781 score=0.2639  -0.048017025*x0*(x2 + log(x2) + 166.12685) + 9.428799*x1
+  idx=8 c=15 has_self=True loss=0.004958 score=0.4544  x0*(-0.047203656)*(x2 + 173.096) + x1*(9.496685 + x2*(-0.002206602))
+
+-- selection default skip=none --
+  x: (-x0 + x1)*9.97708  n_fail=0 quality=strong checks={'has_self': True, 'zero_stable': None, 'non_negative': True}
+  y: x0*(27.87936 - x2) - x1  n_fail=0 quality=strong checks={'has_self': True, 'zero_stable': None, 'non_negative': True}
+  z: x0*x1 - x2/0.3680677  n_fail=0 quality=strong checks={'has_self': True, 'zero_stable': None, 'non_negative': True}
+
+-- selection no_has_self skip=('has_self',) --
+  x: (-x0 + x1)*9.97708  n_fail=0 quality=strong checks={'zero_stable': None, 'non_negative': True}
+  y: x0*(26.895947 - x2)  n_fail=0 quality=strong checks={'zero_stable': None, 'non_negative': True}
+  z: x0*x1 - x2/0.3680677  n_fail=0 quality=strong checks={'zero_stable': None, 'non_negative': True}
+
+-- selection no_stock_priors skip=('has_self', 'zero_stable', 'non_negative') --
+  x: (-x0 + x1)*9.97708  n_fail=0 quality=strong checks={}
+  y: x0*(26.895947 - x2)  n_fail=0 quality=strong checks={}
+  z: x0*x1 - 63.89238  n_fail=0 quality=strong checks={}
+
+======== rossler seed 0 Pareto (x, c<=15) ========
+  idx=0 c=1 has_self=False loss=36.23 score=0  -0.0801674050000000
+  idx=1 c=3 has_self=False loss=9.914 score=0.6479  -x1 - 0.94507474
+  idx=2 c=5 has_self=False loss=0.3258 score=1.708  x1*(-0.986) - x2
+  idx=3 c=7 has_self=True loss=0.2025 score=0.2379  x0*(-0.06989731) - x1 - x2
+  idx=4 c=9 has_self=True loss=0.1956 score=0.01719  x0*(-0.075262815) - x1 + x2*(-0.972789)
+  idx=5 c=10 has_self=True loss=0.1936 score=0.01052  -x1 - x2 + log(1.0105287 - 0.050093878*x0)
+  idx=6 c=11 has_self=True loss=0.06628 score=1.072  -x1 + x2*(-0.054791927)*(x0 - 5.4867597) - x2
+  idx=7 c=13 has_self=True loss=0.007222 score=1.108  -x1 - x2 + (x0 + x2*(x0 - 5.987676))*(-0.048983075)
+  idx=8 c=15 has_self=True loss=0.005855 score=0.1049  (-x1 - x2 + (x0 + x2*(x0 - 6.1454988))*(-0.049209498))*1.0077581
+
+-- selection default skip=none --
+  x: -x1 + x2*(-0.054791927)*(x0 - 5.4867597) - x2  n_fail=1 quality=weak checks={'has_self': True, 'zero_stable': None, 'non_negative': False}
+  y: x0 + x1*0.14731452  n_fail=0 quality=strong checks={'has_self': True, 'zero_stable': None, 'non_negative': True}
+  z: x2*(x0 - 6.097859)  n_fail=0 quality=strong checks={'has_self': True, 'zero_stable': True, 'non_negative': True}
+
+-- selection no_has_self skip=('has_self',) --
+  x: x1*(-0.986) - x2  n_fail=1 quality=weak checks={'zero_stable': None, 'non_negative': False}
+  y: x0 + x1*0.14731452  n_fail=0 quality=strong checks={'zero_stable': None, 'non_negative': True}
+  z: x2*(x0 - 6.097859)  n_fail=0 quality=strong checks={'zero_stable': True, 'non_negative': True}
+
+-- selection no_stock_priors skip=('has_self', 'zero_stable', 'non_negative') --
+  x: x1*(-0.986) - x2  n_fail=0 quality=strong checks={}
+  y: x0 + x1*0.14731452  n_fail=0 quality=strong checks={}
+  z: x2*(x0 - 6.097859)  n_fail=0 quality=strong checks={}

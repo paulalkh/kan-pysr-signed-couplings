@@ -1,0 +1,36 @@
+======== PHASE WINDOWS (25 models, as stored in pickles) ========
+
+-- lv --
+  seed 0: n=1  full=[0,141)
+  seed 1: n=1  full=[0,141)
+  seed 2: n=1  full=[0,141)
+  seed 3: n=1  full=[0,141)
+  seed 4: n=1  full=[0,141)
+
+-- sir --
+  seed 0: n=3  phase_1=[0,66) phase_2=[66,79) phase_3=[79,200)
+  seed 1: n=1  full=[0,200)
+  seed 2: n=1  full=[0,200)
+  seed 3: n=3  phase_1=[0,64) phase_2=[64,82) phase_3=[82,200)
+  seed 4: n=1  full=[0,200)
+
+-- goodwin --
+  seed 0: n=2  phase_1=[0,10) phase_2=[10,200)
+  seed 1: n=2  phase_1=[0,10) phase_2=[10,200)
+  seed 2: n=4  phase_1=[0,10) phase_2=[10,134) phase_3=[134,144) phase_4=[144,200)
+  seed 3: n=3  phase_1=[0,10) phase_2=[10,153) phase_3=[153,200)
+  seed 4: n=4  phase_1=[0,10) phase_2=[10,127) phase_3=[127,148) phase_4=[148,200)
+
+-- lorenz --
+  seed 0: n=1  full=[0,1000)
+  seed 1: n=1  full=[0,1000)
+  seed 2: n=3  phase_1=[0,102) phase_2=[102,114) phase_3=[114,1000)
+  seed 3: n=1  full=[0,1000)
+  seed 4: n=1  full=[0,1000)
+
+-- rossler --
+  seed 0: n=1  full=[0,1000)
+  seed 1: n=1  full=[0,1000)
+  seed 2: n=1  full=[0,1000)
+  seed 3: n=2  phase_1=[0,11) phase_2=[11,1000)
+  seed 4: n=1  full=[0,1000)

@@ -1,0 +1,37 @@
+Collinearity |r|>=0.95 of PySR-term source x_j in any (merged) phase window.
+True = structural max|J|>1e-12. False = x_j in selected f_i but not a true coupling.
+
+The flag is a property of source x_j on the window, not of the term.
+Clean SIR: R←I (true, DIRECT_WEAK) and R←R (not in the equation) have
+identical source_collinear bits: 1 on seeds 0 and 3, 0 on 1, 2, 4.
+
+======== CLEAN 25: every PySR term ========
+true  37/145 = 0.26
+false 0/5    = 0.00   (all five are Rössler x←x; long window, never fires)
+
+By system, true / false:
+  LV      0/20 = 0.00   /  none
+  SIR    10/25 = 0.40   /  none in the equation (R←R is UNRESOLVED)
+  Goodwin 22/30 = 0.73  /  none
+  Lorenz  5/40 = 0.12   /  none
+  Rössler 0/30 = 0.00   /  0/5 x←x
+
+SIR 10/25 is exactly seeds 0 and 3 (the 3-window maps) × all five true terms.
+
+======== WITHIN-SYSTEM TRUE VS FALSE ========
+SIR 1% noise:   true 10/25 = 0.40 ; false R←R 2/5 = 0.40
+SIR 5% noise:   true  0/25 = 0.00 ; false R←R+R←S 0/10 = 0.00
+Rössler clean:  true  0/30 = 0.00 ; false x←x 0/5 = 0.00
+Rössler 1%/5%:  x←x 0/5 and 0/5
+Goodwin 5%:     true  4/30 = 0.13 ; false M←P 0/5 = 0.00
+
+Pooled 1% noise (SIR+Rössler): true 10/55=0.18 ; false 2/10=0.20
+Pooled 5% noise:               true 4/85=0.05  ; false 0/20=0.00
+
+Write: on the comparisons that have both true and false PySR terms, the
+fire rates match (SIR 1% 0.40 vs 0.40; SIR 5% 0 vs 0; Rössler 0 vs 0).
+The flag does not distinguish true from false terms. It lights up on
+short windows of a smooth orbit (SIR seeds 0/3, most Goodwin DIRECTs).
+Rössler x←x not firing is the long attractor window, not a successful
+veto. Paper: the flag carries no information about whether a PySR term
+is real.

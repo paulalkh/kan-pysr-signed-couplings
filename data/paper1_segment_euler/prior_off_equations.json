@@ -1,0 +1,228 @@
+{
+  "lorenz": {
+    "default": {
+      "eqs": {
+        "x": "(-x0 + x1)*9.97708",
+        "y": "x0*(27.87936 - x2) - x1",
+        "z": "x0*x1 - x2/0.3680677"
+      },
+      "reports": {
+        "x": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "has_self": true,
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 5
+        },
+        "y": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "has_self": true,
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 7
+        },
+        "z": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "has_self": true,
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 7
+        }
+      },
+      "skip": []
+    },
+    "no_has_self": {
+      "eqs": {
+        "x": "(-x0 + x1)*9.97708",
+        "y": "x0*(26.895947 - x2)",
+        "z": "x0*x1 - x2/0.3680677"
+      },
+      "reports": {
+        "x": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 5
+        },
+        "y": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 5
+        },
+        "z": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 7
+        }
+      },
+      "skip": [
+        "has_self"
+      ]
+    },
+    "no_stock_priors": {
+      "eqs": {
+        "x": "(-x0 + x1)*9.97708",
+        "y": "x0*(26.895947 - x2)",
+        "z": "x0*x1 - 63.89238"
+      },
+      "reports": {
+        "x": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {},
+          "complexity": 5
+        },
+        "y": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {},
+          "complexity": 5
+        },
+        "z": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {},
+          "complexity": 5
+        }
+      },
+      "skip": [
+        "has_self",
+        "zero_stable",
+        "non_negative"
+      ]
+    }
+  },
+  "rossler": {
+    "default": {
+      "eqs": {
+        "x": "-x1 + x2*(-0.054791927)*(x0 - 5.4867597) - x2",
+        "y": "x0 + x1*0.14731452",
+        "z": "x2*(x0 - 6.097859)"
+      },
+      "reports": {
+        "x": {
+          "n_fail": 1,
+          "quality": "weak",
+          "checks": {
+            "has_self": true,
+            "zero_stable": null,
+            "non_negative": false
+          },
+          "complexity": 11
+        },
+        "y": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "has_self": true,
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 5
+        },
+        "z": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "has_self": true,
+            "zero_stable": true,
+            "non_negative": true
+          },
+          "complexity": 5
+        }
+      },
+      "skip": []
+    },
+    "no_has_self": {
+      "eqs": {
+        "x": "x1*(-0.986) - x2",
+        "y": "x0 + x1*0.14731452",
+        "z": "x2*(x0 - 6.097859)"
+      },
+      "reports": {
+        "x": {
+          "n_fail": 1,
+          "quality": "weak",
+          "checks": {
+            "zero_stable": null,
+            "non_negative": false
+          },
+          "complexity": 5
+        },
+        "y": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "zero_stable": null,
+            "non_negative": true
+          },
+          "complexity": 5
+        },
+        "z": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {
+            "zero_stable": true,
+            "non_negative": true
+          },
+          "complexity": 5
+        }
+      },
+      "skip": [
+        "has_self"
+      ]
+    },
+    "no_stock_priors": {
+      "eqs": {
+        "x": "x1*(-0.986) - x2",
+        "y": "x0 + x1*0.14731452",
+        "z": "x2*(x0 - 6.097859)"
+      },
+      "reports": {
+        "x": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {},
+          "complexity": 5
+        },
+        "y": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {},
+          "complexity": 5
+        },
+        "z": {
+          "n_fail": 0,
+          "quality": "strong",
+          "checks": {},
+          "complexity": 5
+        }
+      },
+      "skip": [
+        "has_self",
+        "zero_stable",
+        "non_negative"
+      ]
+    }
+  }
+}

@@ -1,0 +1,103 @@
+======== TRUE COUPLINGS ranked by mean_t |J_gt| ========
+rel = mean|J| / max mean|J| among true couplings of that system
+
+-- lv (weakest first) --
+  prey←prey  mean|J|=1.183  rel=0.407  peak=3.077
+  predator←prey mean|J|=1.445  rel=0.497  peak=4.577
+  predator←predator mean|J|=1.728  rel=0.595  peak=3.894
+  prey←predator mean|J|=2.906  rel=1.000  peak=6.894
+
+-- sir (weakest first) --
+  S←S        mean|J|=0.07059  rel=0.373  peak=0.1615
+  I←S        mean|J|=0.07059  rel=0.373  peak=0.1615
+  R←I        mean|J|=0.1  rel=0.529  peak=0.1  <-- persistent miss
+  I←I        mean|J|=0.1513  rel=0.800  peak=0.2996
+  S←I        mean|J|=0.189  rel=1.000  peak=0.3996
+
+-- goodwin (weakest first) --
+  M←R        mean|J|=0.05379  rel=0.108  peak=2.494  <-- persistent miss
+  M←M        mean|J|=0.1  rel=0.200  peak=0.1  <-- persistent miss
+  P←P        mean|J|=0.1  rel=0.200  peak=0.1
+  R←R        mean|J|=0.1  rel=0.200  peak=0.1
+  P←M        mean|J|=0.5  rel=1.000  peak=0.5
+  R←P        mean|J|=0.5  rel=1.000  peak=0.5
+
+-- lorenz (weakest first) --
+  y←y        mean|J|=1  rel=0.100  peak=1  <-- persistent miss
+  z←z        mean|J|=2.667  rel=0.267  peak=2.667
+  y←z        mean|J|=6.609  rel=0.661  peak=17.73
+  z←y        mean|J|=6.609  rel=0.661  peak=17.73
+  z←x        mean|J|=6.837  rel=0.684  peak=23.68
+  y←x        mean|J|=7.957  rel=0.796  peak=21.55
+  x←x        mean|J|=10  rel=1.000  peak=10
+  x←y        mean|J|=10  rel=1.000  peak=10
+
+-- rossler (weakest first) --
+  y←y        mean|J|=0.2  rel=0.032  peak=0.2
+  z←x        mean|J|=0.9411  rel=0.149  peak=22.34  <-- persistent miss
+  x←y        mean|J|=1  rel=0.159  peak=1
+  x←z        mean|J|=1  rel=0.159  peak=1
+  y←x        mean|J|=1  rel=0.159  peak=1
+  z←z        mean|J|=6.3  rel=1.000  peak=14.79
+
+======== KAN-only / PySR-only / arbiter vs structural, 25 models ========
+present_kan = global sign != absent; pysr = x_j in selected f_i
+system   coupling     true kan5 pysr5 arb5  kanFP pysrFP arbFP
+lv       prey←prey       1    5     5    5      0      0     0
+lv       prey←predator    1    5     5    5      0      0     0
+lv       predator←prey    1    5     5    5      0      0     0
+lv       predator←predator    1    5     5    5      0      0     0
+sir      S←S             1    5     5    5      0      0     0
+sir      S←I             1    5     5    5      0      0     0
+sir      S←R             0    5     0    0      5      0     0
+sir      I←S             1    5     5    5      0      0     0
+sir      I←I             1    5     5    5      0      0     0
+sir      I←R             0    5     0    0      5      0     0
+sir      R←S             0    5     0    0      5      0     0
+sir      R←I             1    5     5    5      0      0     0
+sir      R←R             0    5     0    0      5      0     0
+goodwin  M←M             1    2     5    1      0      0     0
+goodwin  M←P             0    2     0    0      2      0     0
+goodwin  M←R             1    0     5    0      0      0     0
+goodwin  P←M             1    5     5    5      0      0     0
+goodwin  P←P             1    5     5    5      0      0     0
+goodwin  R←M             0    4     0    0      4      0     0
+goodwin  R←P             1    5     5    5      0      0     0
+goodwin  R←R             1    5     5    5      0      0     0
+lorenz   x←x             1    5     5    5      0      0     0
+lorenz   x←y             1    5     5    5      0      0     0
+lorenz   x←z             0    5     0    0      5      0     0
+lorenz   y←x             1    5     5    5      0      0     0
+lorenz   y←y             1    5     5    0      0      0     0
+lorenz   y←z             1    5     5    5      0      0     0
+lorenz   z←x             1    5     5    5      0      0     0
+lorenz   z←y             1    5     5    5      0      0     0
+lorenz   z←z             1    5     5    5      0      0     0
+rossler  x←x             0    0     5    0      0      5     0
+rossler  x←y             1    5     5    5      0      0     0
+rossler  x←z             1    5     5    5      0      0     0
+rossler  y←x             1    5     5    5      0      0     0
+rossler  y←y             1    5     5    5      0      0     0
+rossler  y←z             0    5     0    0      5      0     0
+rossler  z←x             1    0     5    0      0      0     0
+rossler  z←z             1    5     5    5      0      0     0
+
+======== POOLED SKELETON vs ARBITER (25 models) ========
+PySR-only = x_j in selected f_i. KAN-only = global sign != absent.
+Arbiter = DIRECT/DIRECT_WEAK. Counts are coupling-instances (5 seeds).
+  chain      scope      TP   FP   FN      P      R
+  pysr       seed0      29    1    0   0.97   1.00
+  arbiter    seed0      25    0    4   1.00   0.86
+  kan        seed0      26    6    3   0.81   0.90
+  pysr       pooled    145    5    0   0.97   1.00
+  arbiter    pooled    126    0   19   1.00   0.87
+  kan        pooled    132   36   13   0.79   0.91
+  seed0 PySR 29 true couplings; arbiter 25 TP 0 FP is the net cost.
+  Do not headline arbiter precision 1.00 without this row.
+
+======== N_PHASES cap (seed 0; raw cuts vs after signature merge) ========
+  lv       raw n=4 → 4  raw n=12 → 5  merged n=4 → 1  merged n=12 → 1  CAP BINDS
+  sir      raw n=4 → 4  raw n=12 → 6  merged n=4 → 3  merged n=12 → 5  CAP BINDS
+  goodwin  raw n=4 → 3  raw n=12 → 3  merged n=4 → 2  merged n=12 → 2  cap slack
+  lorenz   raw n=4 → 4  raw n=12 → 9  merged n=4 → 1  merged n=12 → 3  CAP BINDS
+  rossler  raw n=4 → 4  raw n=12 → 12  merged n=4 → 1  merged n=12 → 1  CAP BINDS

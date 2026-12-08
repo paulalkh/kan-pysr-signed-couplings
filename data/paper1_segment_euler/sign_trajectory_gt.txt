@@ -1,0 +1,87 @@
+Analytic-Jacobian sign-trajectory comparison
+Protocol: paper1-segment-euler; cached Jacobians; no retraining
+All representations: 5% per-coupling full-trajectory dead zone.
+Main metrics use GT-active steps on structural couplings only.
+accuracy=correct/GT-active; coverage=predicted-nonzero/GT-active; conditional=correct/predicted-nonzero.
+
+Selected-equation signs identical over five KAN seeds: lv=True, sir=True, goodwin=True, lorenz=True, rossler=True
+
+=== lv ===
+  all_true:
+    kan: accuracy=90.7% [89.9%–91.8%]  coverage=97.1% [96.0%–98.2%]  conditional_accuracy=93.4% [92.7%–94.2%]
+    equation: accuracy=99.1%  coverage=99.1%  conditional_accuracy=100.0%
+  fixed:
+    kan: accuracy=99.7% [98.6%–100.0%]  coverage=99.7% [98.6%–100.0%]  conditional_accuracy=100.0% [100.0%–100.0%]
+    equation: accuracy=100.0%  coverage=100.0%  conditional_accuracy=100.0%
+  switching:
+    kan: accuracy=81.3% [79.3%–83.3%]  coverage=94.4% [91.9%–96.3%]  conditional_accuracy=86.2% [84.6%–87.5%]
+    equation: accuracy=98.1%  coverage=98.1%  conditional_accuracy=100.0%
+  structurally inactive pairs (predicted-nonzero step rate):
+    kan: not applicable (no inactive pairs)
+    equation: not applicable (no inactive pairs)
+
+=== sir ===
+  all_true:
+    kan: accuracy=82.9% [79.5%–86.5%]  coverage=97.0% [95.3%–99.1%]  conditional_accuracy=85.4% [82.9%–87.3%]
+    equation: accuracy=100.0%  coverage=100.0%  conditional_accuracy=100.0%
+  fixed:
+    kan: accuracy=84.9% [81.4%–87.9%]  coverage=97.2% [94.4%–99.3%]  conditional_accuracy=87.4% [86.2%–88.7%]
+    equation: accuracy=100.0%  coverage=100.0%  conditional_accuracy=100.0%
+  switching:
+    kan: accuracy=75.5% [65.1%–81.8%]  coverage=96.5% [94.3%–99.0%]  conditional_accuracy=78.2% [69.1%–82.6%]
+    equation: accuracy=100.0%  coverage=100.0%  conditional_accuracy=100.0%
+  structurally inactive pairs (predicted-nonzero step rate):
+    kan: 95.6% [92.8%–99.0%] over 4 inactive pairs
+    equation: 0.0% over 4 inactive pairs
+
+=== goodwin ===
+  all_true:
+    kan: accuracy=88.3% [80.2%–98.5%]  coverage=88.9% [81.2%–99.0%]  conditional_accuracy=99.3% [98.8%–99.7%]
+    equation: accuracy=89.5%  coverage=89.9%  conditional_accuracy=99.6%
+  fixed:
+    kan: accuracy=88.3% [80.2%–98.5%]  coverage=88.9% [81.2%–99.0%]  conditional_accuracy=99.3% [98.8%–99.7%]
+    equation: accuracy=89.5%  coverage=89.9%  conditional_accuracy=99.6%
+  structurally inactive pairs (predicted-nonzero step rate):
+    kan: 47.9% [15.0%–69.8%] over 3 inactive pairs
+    equation: 0.0% over 3 inactive pairs
+
+=== lorenz ===
+  all_true:
+    kan: accuracy=88.0% [86.4%–88.7%]  coverage=96.1% [95.8%–96.6%]  conditional_accuracy=91.6% [90.0%–92.3%]
+    equation: accuracy=100.0%  coverage=100.0%  conditional_accuracy=100.0%
+  fixed:
+    kan: accuracy=84.3% [83.0%–85.7%]  coverage=96.7% [96.1%–97.4%]  conditional_accuracy=87.2% [85.3%–88.3%]
+    equation: accuracy=100.0%  coverage=100.0%  conditional_accuracy=100.0%
+  switching:
+    kan: accuracy=92.2% [90.0%–93.2%]  coverage=95.5% [94.3%–96.5%]  conditional_accuracy=96.5% [95.5%–96.8%]
+    equation: accuracy=99.9%  coverage=99.9%  conditional_accuracy=100.0%
+  structurally inactive pairs (predicted-nonzero step rate):
+    kan: 71.7% [64.5%–76.5%] over 1 inactive pairs
+    equation: 0.0% over 1 inactive pairs
+
+=== rossler ===
+  all_true:
+    kan: accuracy=97.7% [97.5%–98.0%]  coverage=99.4% [99.3%–99.5%]  conditional_accuracy=98.4% [98.0%–98.6%]
+    equation: accuracy=99.5%  coverage=99.5%  conditional_accuracy=100.0%
+  fixed:
+    kan: accuracy=99.2% [99.0%–99.7%]  coverage=99.6% [99.6%–99.7%]  conditional_accuracy=99.6% [99.4%–100.0%]
+    equation: accuracy=100.0%  coverage=100.0%  conditional_accuracy=100.0%
+  switching:
+    kan: accuracy=91.1% [90.0%–92.2%]  coverage=98.2% [97.7%–98.8%]  conditional_accuracy=92.8% [91.1%–94.4%]
+    equation: accuracy=97.6%  coverage=97.6%  conditional_accuracy=100.0%
+  structurally inactive pairs (predicted-nonzero step rate):
+    kan: 46.4% [43.4%–48.3%] over 3 inactive pairs
+    equation: 4.2% over 3 inactive pairs
+
+=== across systems (micro over GT-active steps) ===
+  all_true:
+    kan: accuracy=91.1% [90.6%–92.1%]  coverage=96.8% [96.2%–97.4%]  conditional_accuracy=94.1% [93.5%–94.7%]
+    equation: accuracy=99.1%  coverage=99.1%  conditional_accuracy=100.0%
+  fixed:
+    kan: accuracy=91.3% [90.1%–92.6%]  coverage=97.2% [96.0%–98.7%]  conditional_accuracy=93.9% [93.2%–94.5%]
+    equation: accuracy=98.9%  coverage=99.0%  conditional_accuracy=100.0%
+  switching:
+    kan: accuracy=90.7% [89.3%–91.5%]  coverage=96.0% [95.0%–96.7%]  conditional_accuracy=94.5% [94.0%–95.0%]
+    equation: accuracy=99.4%  coverage=99.4%  conditional_accuracy=100.0%
+
+Inactive-pair activity is in sign_trajectory_gt_inactive.csv; it is not included in the active-sign accuracy above.

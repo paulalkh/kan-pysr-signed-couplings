@@ -1,0 +1,40 @@
+
+======== lorenz seed 0 arbiter ========
+
+-- default --
+  PySR skeleton TP=8 FP=0 FN=0 P=1.00 R=1.00
+  terms: x←x, x←y, y←x, y←y, y←z, z←x, z←y, z←z
+  arbiter  TP=7 FP=0 FN=1 P=1.00 R=0.88
+  x←x verdict=DIRECT kan=mixed hyp=direct
+
+-- no_has_self --
+  PySR skeleton TP=7 FP=0 FN=1 P=1.00 R=0.88
+  terms: x←x, x←y, y←x, y←z, z←x, z←y, z←z
+  arbiter  TP=7 FP=0 FN=1 P=1.00 R=0.88
+  x←x verdict=DIRECT kan=mixed hyp=direct
+
+-- no_stock_priors --
+  PySR skeleton TP=6 FP=0 FN=2 P=1.00 R=0.75
+  terms: x←x, x←y, y←x, y←z, z←x, z←y
+  arbiter  TP=6 FP=0 FN=2 P=1.00 R=0.75
+  x←x verdict=DIRECT kan=mixed hyp=direct
+
+======== rossler seed 0 arbiter ========
+
+-- default --
+  PySR skeleton TP=6 FP=1 FN=0 P=0.86 R=1.00
+  terms: x←x, x←y, x←z, y←x, y←y, z←x, z←z
+  arbiter  TP=5 FP=0 FN=1 P=1.00 R=0.83
+  x←x verdict=ABSENT kan=absent hyp=absent
+
+-- no_has_self --
+  PySR skeleton TP=6 FP=0 FN=0 P=1.00 R=1.00
+  terms: x←y, x←z, y←x, y←y, z←x, z←z
+  arbiter  TP=5 FP=0 FN=1 P=1.00 R=0.83
+  x←x verdict=ABSENT kan=absent hyp=absent
+
+-- no_stock_priors --
+  PySR skeleton TP=6 FP=0 FN=0 P=1.00 R=1.00
+  terms: x←y, x←z, y←x, y←y, z←x, z←z
+  arbiter  TP=5 FP=0 FN=1 P=1.00 R=0.83
+  x←x verdict=ABSENT kan=absent hyp=absent

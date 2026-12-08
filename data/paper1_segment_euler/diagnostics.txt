@@ -1,0 +1,285 @@
+protocol=paper1-segment-euler  representative_seed=0
+KAN Jacobian is encoder-space; eq/GT are physical. Agr% is signs.
+
+
+======== LORENZ Agr% / corr (Euler-5000 segments) ========
+
+-- seed 0 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        DIRECT         mixed    neg     89.7%  0.067   -0.000     +nan   0.04
+  x←y        DIRECT         positive pos    100.0%  0.000   -0.000     +nan   0.00
+  x←z        INDIRECT       mixed    zero    26.1%  0.000     +nan     +nan   0.26
+  y←x        DIRECT         mixed    pos     86.0%  0.062   +0.894   +0.894   0.06
+  y←y        UNRESOLVED     mixed    neg     46.7%  0.414     +nan     +nan   0.12
+  y←z        DIRECT         mixed    neg     98.2%  0.000   +0.997   +0.997   0.10
+  z←x        DIRECT         mixed    pos     83.5%  0.025   +0.919   +0.919   0.09
+  z←y        DIRECT         mixed    pos     89.0%  0.023   +0.955   +0.955   0.11
+  z←z        DIRECT         negative neg    100.0%  0.000     +nan     +nan   0.00
+  PySR Eq.Acc mean=98.9%
+
+-- seed 1 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        DIRECT         negative neg     92.6%  0.063   -0.000     +nan   0.01
+  x←y        DIRECT         positive pos    100.0%  0.000   +0.000     +nan   0.00
+  x←z        INDIRECT       mixed    zero    31.2%  0.000     +nan     +nan   0.31
+  y←x        DIRECT         mixed    pos     86.0%  0.062   +0.903   +0.903   0.06
+  y←y        UNRESOLVED     mixed    neg     47.5%  0.388     +nan     +nan   0.14
+  y←z        DIRECT         mixed    neg     97.5%  0.000   +0.993   +0.993   0.09
+  z←x        DIRECT         mixed    pos     81.9%  0.023   +0.907   +0.907   0.13
+  z←y        DIRECT         mixed    pos     88.7%  0.022   +0.952   +0.952   0.11
+  z←z        DIRECT         negative neg    100.0%  0.000     +nan     +nan   0.00
+  PySR Eq.Acc mean=98.9%
+
+-- seed 2 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        DIRECT         mixed    neg     89.6%  0.083   +0.000     +nan   0.02
+  x←y        DIRECT         positive pos    100.0%  0.000   -0.000     +nan   0.00
+  x←z        INDIRECT       mixed    zero    35.5%  0.000     +nan     +nan   0.35
+  y←x        DIRECT         mixed    pos     75.5%  0.100   +0.774   +0.774   0.10
+  y←y        UNRESOLVED     mixed    neg     42.6%  0.490     +nan     +nan   0.08
+  y←z        DIRECT         mixed    neg     97.7%  0.000   +0.976   +0.976   0.10
+  z←x        DIRECT         mixed    pos     82.9%  0.029   +0.900   +0.900   0.10
+  z←y        DIRECT         mixed    pos     88.3%  0.024   +0.937   +0.937   0.12
+  z←z        DIRECT         negative neg    100.0%  0.000     +nan     +nan   0.00
+  PySR Eq.Acc mean=98.9%
+
+-- seed 3 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        DIRECT         negative neg     93.2%  0.042   -0.000     +nan   0.03
+  x←y        DIRECT         positive pos    100.0%  0.000   +0.000     +nan   0.00
+  x←z        INDIRECT       mixed    zero    23.5%  0.000     +nan     +nan   0.23
+  y←x        DIRECT         mixed    pos     87.7%  0.063   +0.911   +0.911   0.05
+  y←y        UNRESOLVED     mixed    neg     41.7%  0.473     +nan     +nan   0.11
+  y←z        DIRECT         mixed    neg     99.2%  0.000   +0.993   +0.993   0.09
+  z←x        DIRECT         mixed    pos     82.0%  0.028   +0.887   +0.887   0.09
+  z←y        DIRECT         mixed    pos     87.7%  0.026   +0.940   +0.940   0.12
+  z←z        DIRECT         negative neg    100.0%  0.000     +nan     +nan   0.00
+  PySR Eq.Acc mean=98.9%
+
+-- seed 4 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        DIRECT         negative neg     94.7%  0.032   -0.000     +nan   0.02
+  x←y        DIRECT         positive pos    100.0%  0.000   +0.000     +nan   0.00
+  x←z        INDIRECT       mixed    zero    25.4%  0.000     +nan     +nan   0.25
+  y←x        DIRECT         mixed    pos     78.3%  0.082   +0.828   +0.828   0.10
+  y←y        UNRESOLVED     mixed    neg     47.9%  0.421     +nan     +nan   0.10
+  y←z        DIRECT         mixed    neg     99.0%  0.000   +0.988   +0.988   0.09
+  z←x        DIRECT         mixed    pos     83.6%  0.018   +0.935   +0.935   0.12
+  z←y        DIRECT         mixed    pos     90.9%  0.014   +0.964   +0.964   0.08
+  z←z        DIRECT         negative neg    100.0%  0.000     +nan     +nan   0.00
+  PySR Eq.Acc mean=98.9%
+
+======== ROSSLER Agr% / corr (Euler-5000 segments) ========
+
+-- seed 0 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        ABSENT         absent   neg     86.7%  0.000   +0.888     +nan   0.74
+  x←y        DIRECT_WEAK    negative neg    100.0%  0.000     +nan     +nan   0.00
+  x←z        DIRECT_WEAK    negative neg    100.0%  0.000   +0.925     +nan   0.00
+  y←x        DIRECT         positive pos    100.0%  0.000     +nan     +nan   0.00
+  y←y        DIRECT         positive pos     97.5%  0.024     +nan     +nan   0.00
+  y←z        INDIRECT       mixed    zero     2.9%  0.000     +nan     +nan   0.03
+  z←x        ABSENT         absent   pos     94.5%  0.000   +0.867   +0.867   0.85
+  z←y        ABSENT         absent   zero    82.8%  0.000     +nan     +nan   0.83
+  z←z        DIRECT         negative neg     88.1%  0.050   +0.915   +0.915   0.02
+  PySR Eq.Acc mean=90.7%
+
+-- seed 1 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        ABSENT         absent   neg     78.7%  0.000   +0.855     +nan   0.66
+  x←y        DIRECT_WEAK    negative neg    100.0%  0.000     +nan     +nan   0.00
+  x←z        DIRECT_WEAK    negative neg    100.0%  0.000   +0.783     +nan   0.00
+  y←x        DIRECT         positive pos    100.0%  0.000     +nan     +nan   0.00
+  y←y        DIRECT         positive pos     98.1%  0.018     +nan     +nan   0.00
+  y←z        INDIRECT       negative zero     7.0%  0.000     +nan     +nan   0.07
+  z←x        ABSENT         absent   pos     93.7%  0.000   +0.832   +0.832   0.84
+  z←y        ABSENT         absent   zero    82.7%  0.000     +nan     +nan   0.83
+  z←z        DIRECT         negative neg     86.7%  0.063   +0.859   +0.859   0.01
+  PySR Eq.Acc mean=90.7%
+
+-- seed 2 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        ABSENT         absent   neg     92.2%  0.000   +0.822     +nan   0.80
+  x←y        DIRECT_WEAK    negative neg    100.0%  0.000     +nan     +nan   0.00
+  x←z        DIRECT_WEAK    negative neg    100.0%  0.000   +0.846     +nan   0.00
+  y←x        DIRECT         positive pos    100.0%  0.000     +nan     +nan   0.00
+  y←y        DIRECT         positive pos     97.3%  0.023     +nan     +nan   0.00
+  y←z        INDIRECT       negative zero     2.2%  0.000     +nan     +nan   0.02
+  z←x        ABSENT         absent   pos     96.0%  0.000   +0.864   +0.864   0.86
+  z←y        ABSENT         absent   zero    88.0%  0.000     +nan     +nan   0.88
+  z←z        DIRECT         negative neg     89.3%  0.035   +0.931   +0.931   0.03
+  PySR Eq.Acc mean=90.7%
+
+-- seed 3 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        FADES          absent   neg     89.9%  0.000   +0.891     +nan   0.77
+  x←y        DIRECT_WEAK    negative neg    100.0%  0.000     +nan     +nan   0.00
+  x←z        DIRECT_WEAK    negative neg    100.0%  0.000   +0.810     +nan   0.00
+  y←x        DIRECT         positive pos    100.0%  0.000     +nan     +nan   0.00
+  y←y        DIRECT         positive pos    100.0%  0.000     +nan     +nan   0.00
+  y←z        INDIRECT       negative zero     0.0%  0.000     +nan     +nan   0.00
+  z←x        FADES          absent   pos     92.8%  0.000   +0.880   +0.880   0.83
+  z←y        FADES          absent   zero    78.0%  0.000     +nan     +nan   0.78
+  z←z        DIRECT         negative neg     87.5%  0.052   +0.861   +0.861   0.02
+  PySR Eq.Acc mean=90.7%
+
+-- seed 4 --
+  coupling   verdict        KAN      EQ       Agr%   conf  corr_eq  corr_gt  kan_z
+  x←x        ABSENT         absent   neg     87.9%  0.000   +0.899     +nan   0.75
+  x←y        DIRECT_WEAK    negative neg    100.0%  0.000     +nan     +nan   0.00
+  x←z        DIRECT_WEAK    negative neg    100.0%  0.000   +0.820     +nan   0.00
+  y←x        DIRECT         positive pos    100.0%  0.000     +nan     +nan   0.00
+  y←y        DIRECT         positive pos     98.7%  0.013     +nan     +nan   0.00
+  y←z        INDIRECT       negative zero     3.6%  0.000     +nan     +nan   0.04
+  z←x        ABSENT         absent   pos     94.5%  0.000   +0.857   +0.857   0.85
+  z←y        ABSENT         absent   zero    85.1%  0.000     +nan     +nan   0.85
+  z←z        DIRECT         negative neg     88.9%  0.041   +0.883   +0.883   0.02
+  PySR Eq.Acc mean=90.7%
+
+Wrote /Users/paulakordes/Documents/ThesisMSc/ProgrammingThesis/SourceCode/runs/phase3/paper1_segment_euler/lorenz_rossler_agr.csv
+
+======== GOODWIN MODES (rederive; do not write until this) ========
+  seed 0: M←M=FADES  M←R=FADES  P←R=FADES
+  seed 1: M←M=FADES  M←R=FADES  P←R=FADES
+  seed 2: M←M=DIRECT  M←R=FADES  P←R=FADES
+  seed 3: M←M=FADES  M←R=FADES  P←R=FADES
+  seed 4: M←M=UNRESOLVED  M←R=FADES  P←R=FADES
+
+-- seed 0 detail --
+  windows: {'phase_1': (0, 10), 'phase_2': (10, 200)}
+  M←M: verdict=FADES  KAN=absent  EQ=neg  Agr=0.460  conf=0.010
+    KAN pos/neg/zero=0.020/0.035/0.945  peak=4.39
+    GT  pos/neg/zero=0.000/1.000/0.000  peak=0.1  structural_active=1.000
+    phases={'phase_1': 'direct', 'phase_2': 'absent'}
+    both_absent=False  chain_disagreement=False
+  M←R: verdict=FADES  KAN=absent  EQ=pos  Agr=0.905  conf=0.010
+    KAN pos/neg/zero=0.010/0.100/0.890  peak=15.5
+    GT  pos/neg/zero=0.000/0.085/0.915  peak=2.49  structural_active=1.000
+    phases={'phase_1': 'direct', 'phase_2': 'absent'}
+    both_absent=False  chain_disagreement=False
+  P←R: verdict=FADES  KAN=absent  EQ=zero  Agr=0.850  conf=0.000
+    KAN pos/neg/zero=0.010/0.140/0.850  peak=1.26
+    GT  pos/neg/zero=0.000/0.000/1.000  peak=0  structural_active=0.000
+    phases={'phase_1': 'indirect', 'phase_2': 'absent'}
+    both_absent=True  chain_disagreement=False
+
+  Mode A M←R verdicts: ['FADES', 'FADES', 'FADES', 'FADES', 'FADES']
+  Mode B M←M DIRECT seeds: [2]
+  Mode C P←R verdicts: ['FADES', 'FADES', 'FADES', 'FADES', 'FADES']
+
+======== SIGN BREAKDOWN (seed 0 vs GT-active) ========
+
+-- lv --
+  coupling      n_act    match      opp   absent  spur
+  prey→prey       135    80.0%    11.1%     8.9%    4.3%
+  predator→prey    141   100.0%     0.0%     0.0%    0.0%
+  prey→predator    141   100.0%     0.0%     0.0%    0.0%
+  predator→predator    135    80.7%    11.9%     7.4%    4.3%
+
+-- sir --
+  coupling      n_act    match      opp   absent  spur
+  S→S             159    73.6%    25.2%     1.3%   20.5%
+  I→S             159    79.2%     0.0%    20.8%   20.5%
+  R→S               0    n/a    n/a    n/a   78.5%
+  S→I             159    67.9%    30.2%     1.9%   20.5%
+  I→I             192    80.2%    18.2%     1.6%    4.0%
+  R→I               0    n/a    n/a    n/a   92.5%
+  S→R               0    n/a    n/a    n/a  100.0%
+  I→R             200   100.0%     0.0%     0.0%    0.0%
+  R→R               0    n/a    n/a    n/a  100.0%
+
+-- goodwin --
+  coupling      n_act    match      opp   absent  spur
+  M→M             200     3.5%     2.0%    94.5%    0.0%
+  P→M               0    n/a    n/a    n/a   10.0%
+  R→M              17    88.2%     5.9%     5.9%    3.0%
+  M→P             200    99.0%     0.5%     0.5%    0.0%
+  P→P             200    99.0%     1.0%     0.0%    0.0%
+  R→P               0    n/a    n/a    n/a   15.0%
+  M→R               0    n/a    n/a    n/a   20.0%
+  P→R             200   100.0%     0.0%     0.0%    0.0%
+  R→R             200    99.0%     1.0%     0.0%    0.0%
+
+-- lorenz --
+  coupling      n_act    match      opp   absent  spur
+  x→x            1000    89.7%     6.7%     3.6%    0.0%
+  y→x            1000   100.0%     0.0%     0.0%    0.0%
+  z→x               0    n/a    n/a    n/a   73.9%
+  x→y             937    89.4%     6.7%     3.8%    4.1%
+  y→y            1000    46.7%    41.4%    11.9%    0.0%
+  z→y             917    98.3%     0.0%     1.7%    0.2%
+  x→z             823    93.9%     3.0%     3.0%   11.5%
+  y→z             917    91.1%     2.5%     6.4%    2.8%
+  z→z            1000   100.0%     0.0%     0.0%    0.0%
+
+-- rossler --
+  coupling      n_act    match      opp   absent  spur
+  x→x               0    n/a    n/a    n/a   26.0%
+  y→x            1000   100.0%     0.0%     0.0%    0.0%
+  z→x            1000   100.0%     0.0%     0.0%    0.0%
+  x→y            1000   100.0%     0.0%     0.0%    0.0%
+  y→y            1000    97.5%     2.4%     0.1%    0.0%
+  z→y               0    n/a    n/a    n/a   97.1%
+  x→z             127    88.2%     0.0%    11.8%    4.0%
+  y→z               0    n/a    n/a    n/a   17.2%
+  z→z             944    91.0%     7.3%     1.7%    5.4%
+
+======== FIELD QUALITY (seed 0) ========
+Eq.Acc = max(0, 1-nRMSE). Euler correction: f+(dt/2)Jf.
+
+-- lv dt=0.1 --
+  prey: vs_f Eq.Acc=82.5% corr=+0.985 slope=0.980  vs_corr Eq.Acc=96.7% corr=+1.000 slope=0.980
+  predator: vs_f Eq.Acc=80.4% corr=+0.981 slope=0.974  vs_corr Eq.Acc=96.1% corr=+1.000 slope=0.974
+  knockout (physical t, seed 0):
+    prey←prey  necessary      Δtraj=66%
+    prey←predator inconclusive   Δtraj=—
+    predator←prey necessary      Δtraj=93%
+    predator←predator necessary      Δtraj=87%
+
+-- sir dt=0.251256 --
+  S: vs_f Eq.Acc=97.8% corr=+1.000 slope=1.000  vs_corr Eq.Acc=99.5% corr=+1.000 slope=1.000
+  I: vs_f Eq.Acc=97.8% corr=+1.000 slope=1.001  vs_corr Eq.Acc=99.4% corr=+1.000 slope=1.000
+  R: vs_f Eq.Acc=98.4% corr=+1.000 slope=0.998  vs_corr Eq.Acc=99.8% corr=+1.000 slope=1.000
+  knockout (physical t, seed 0):
+    S←S        dispensable    Δtraj=1%
+    S←I        dispensable    Δtraj=1%
+    I←S        necessary      Δtraj=94%
+    I←I        necessary      Δtraj=90%
+    I←R        inconclusive   Δtraj=—
+    R←I        necessary      Δtraj=100%
+    R←R        inconclusive   Δtraj=—
+
+-- goodwin dt=0.502513 --
+  M: vs_f Eq.Acc=73.2% corr=+0.972 slope=0.826  vs_corr Eq.Acc=79.8% corr=+0.982 slope=0.893
+  P: vs_f Eq.Acc=90.7% corr=+0.996 slope=0.987  vs_corr Eq.Acc=96.3% corr=+0.999 slope=0.985
+  R: vs_f Eq.Acc=92.5% corr=+0.997 slope=0.998  vs_corr Eq.Acc=92.9% corr=+0.997 slope=0.998
+  knockout (physical t, seed 0):
+    P←M        necessary      Δtraj=93%
+    P←P        necessary      Δtraj=119%
+    R←P        inconclusive   Δtraj=—
+    R←R        necessary      Δtraj=70%
+
+-- lorenz dt=0.01001 --
+  x: vs_f Eq.Acc=94.1% corr=+0.998 slope=0.998  vs_corr Eq.Acc=99.1% corr=+1.000 slope=0.998
+  y: vs_f Eq.Acc=92.5% corr=+0.997 slope=0.996  vs_corr Eq.Acc=99.1% corr=+1.000 slope=0.996
+  z: vs_f Eq.Acc=93.3% corr=+0.998 slope=0.996  vs_corr Eq.Acc=99.2% corr=+1.000 slope=0.997
+  knockout (physical t, seed 0):
+    x←x        necessary      Δtraj=346%
+    x←y        dispensable    Δtraj=38%
+    y←x        necessary      Δtraj=415%
+    y←y        dispensable    Δtraj=13%
+    y←z        necessary      Δtraj=50497%
+    z←x        dispensable    Δtraj=27%
+    z←y        dispensable    Δtraj=27%
+    z←z        necessary      Δtraj=68%
+
+-- rossler dt=0.1001 --
+  x: vs_f Eq.Acc=90.5% corr=+0.995 slope=0.994  vs_corr Eq.Acc=98.6% corr=+1.000 slope=0.994
+  y: vs_f Eq.Acc=94.1% corr=+0.998 slope=0.997  vs_corr Eq.Acc=99.5% corr=+1.000 slope=0.998
+  z: vs_f Eq.Acc=72.4% corr=+0.961 slope=0.948  vs_corr Eq.Acc=92.8% corr=+0.999 slope=0.948
+  knockout (physical t, seed 0):
+    x←y        necessary      Δtraj=105%
+    x←z        necessary      Δtraj=83%
+    y←x        necessary      Δtraj=131%
+    y←y        dispensable    Δtraj=16%
+    z←z        necessary      Δtraj=123%

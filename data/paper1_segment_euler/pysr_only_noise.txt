@@ -1,0 +1,102 @@
+PySR-only vs arbiter on existing noisy fits (obs_seed=0).
+Structural truth = clean GT max|J|>1e-12.
+lv      n=1% ks=0  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=1% ks=1  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=1% ks=2  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=1% ks=3  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=1% ks=4  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=5% ks=0  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=5% ks=1  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=5% ks=2  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+lv      n=5% ks=3  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=3 FP=0 FN=1 P=1.00 R=0.75
+lv      n=5% ks=4  PySR TP=4 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=0 P=1.00 R=1.00
+sir     n=1% ks=0  PySR TP=5 FP=1 FN=0 P=0.83 R=1.00  fps=['R←R']
+                 arb  TP=4 FP=0 FN=1 P=1.00 R=0.80
+sir     n=1% ks=1  PySR TP=5 FP=1 FN=0 P=0.83 R=1.00  fps=['R←R']
+                 arb  TP=4 FP=0 FN=1 P=1.00 R=0.80
+sir     n=1% ks=2  PySR TP=5 FP=1 FN=0 P=0.83 R=1.00  fps=['R←R']
+                 arb  TP=4 FP=0 FN=1 P=1.00 R=0.80
+sir     n=1% ks=3  PySR TP=5 FP=1 FN=0 P=0.83 R=1.00  fps=['R←R']
+                 arb  TP=4 FP=0 FN=1 P=1.00 R=0.80
+sir     n=1% ks=4  PySR TP=5 FP=1 FN=0 P=0.83 R=1.00  fps=['R←R']
+                 arb  TP=4 FP=0 FN=1 P=1.00 R=0.80
+sir     n=5% ks=0  PySR TP=5 FP=2 FN=0 P=0.71 R=1.00  fps=['R←S', 'R←R']
+                 arb  TP=3 FP=2 FN=2 P=0.60 R=0.60
+sir     n=5% ks=1  PySR TP=5 FP=2 FN=0 P=0.71 R=1.00  fps=['R←S', 'R←R']
+                 arb  TP=3 FP=1 FN=2 P=0.75 R=0.60
+sir     n=5% ks=2  PySR TP=5 FP=2 FN=0 P=0.71 R=1.00  fps=['R←S', 'R←R']
+                 arb  TP=1 FP=1 FN=4 P=0.50 R=0.20
+sir     n=5% ks=3  PySR TP=5 FP=2 FN=0 P=0.71 R=1.00  fps=['R←S', 'R←R']
+                 arb  TP=2 FP=1 FN=3 P=0.67 R=0.40
+sir     n=5% ks=4  PySR TP=5 FP=2 FN=0 P=0.71 R=1.00  fps=['R←S', 'R←R']
+                 arb  TP=2 FP=2 FN=3 P=0.50 R=0.40
+lorenz  n=1% ks=0  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=7 FP=0 FN=1 P=1.00 R=0.88
+lorenz  n=1% ks=1  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=7 FP=0 FN=1 P=1.00 R=0.88
+lorenz  n=1% ks=2  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=7 FP=0 FN=1 P=1.00 R=0.88
+lorenz  n=1% ks=3  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=7 FP=0 FN=1 P=1.00 R=0.88
+lorenz  n=1% ks=4  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=7 FP=0 FN=1 P=1.00 R=0.88
+lorenz  n=5% ks=0  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=8 FP=0 FN=0 P=1.00 R=1.00
+lorenz  n=5% ks=1  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=8 FP=0 FN=0 P=1.00 R=1.00
+lorenz  n=5% ks=2  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=8 FP=0 FN=0 P=1.00 R=1.00
+lorenz  n=5% ks=3  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=8 FP=0 FN=0 P=1.00 R=1.00
+lorenz  n=5% ks=4  PySR TP=8 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=8 FP=0 FN=0 P=1.00 R=1.00
+goodwin n=1% ks=0  PySR TP=6 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=2 P=1.00 R=0.67
+goodwin n=1% ks=1  PySR TP=6 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+goodwin n=1% ks=2  PySR TP=6 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+goodwin n=1% ks=3  PySR TP=6 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=2 P=1.00 R=0.67
+goodwin n=1% ks=4  PySR TP=6 FP=0 FN=0 P=1.00 R=1.00
+                 arb  TP=4 FP=0 FN=2 P=1.00 R=0.67
+goodwin n=5% ks=0  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['M←P']
+                 arb  TP=3 FP=0 FN=3 P=1.00 R=0.50
+goodwin n=5% ks=1  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['M←P']
+                 arb  TP=4 FP=0 FN=2 P=1.00 R=0.67
+goodwin n=5% ks=2  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['M←P']
+                 arb  TP=4 FP=0 FN=2 P=1.00 R=0.67
+goodwin n=5% ks=3  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['M←P']
+                 arb  TP=3 FP=0 FN=3 P=1.00 R=0.50
+goodwin n=5% ks=4  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['M←P']
+                 arb  TP=3 FP=0 FN=3 P=1.00 R=0.50
+rossler n=1% ks=0  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=1% ks=1  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=1% ks=2  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=1% ks=3  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=1% ks=4  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=5% ks=0  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=4 FP=0 FN=2 P=1.00 R=0.67
+rossler n=5% ks=1  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=5% ks=2  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=5% ks=3  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83
+rossler n=5% ks=4  PySR TP=6 FP=1 FN=0 P=0.86 R=1.00  fps=['x←x']
+                 arb  TP=5 FP=0 FN=1 P=1.00 R=0.83

@@ -1,0 +1,100 @@
+R1. Coverage and conditional polarity (frozen V1, own-peak 5% dead zone)
+sys      pair             seed  n_act     cov    cond     acc rec verdict
+lv       prey←prey           0    135   0.911   0.878   0.800   1 DIRECT
+lv       prey←predator       0    141   1.000   1.000   1.000   1 DIRECT
+lv       predator←prey       0    141   1.000   1.000   1.000   1 DIRECT
+lv       predator←predator    0    135   0.926   0.872   0.807   1 DIRECT
+sir      S←S                 0    159   0.987   0.745   0.736   1 DIRECT
+sir      S←I                 0    159   0.792   1.000   0.792   1 DIRECT
+sir      I←S                 0    159   0.981   0.692   0.679   1 DIRECT
+sir      I←I                 0    192   0.984   0.815   0.802   1 DIRECT
+sir      R←I                 0    200   1.000   1.000   1.000   1 DIRECT_WEAK
+goodwin  M←M                 0    200   0.055   0.636   0.035   0 FADES
+goodwin  M←R                 0     17   0.941   0.938   0.882   0 FADES
+goodwin  P←M                 0    200   0.995   0.995   0.990   1 DIRECT
+goodwin  P←P                 0    200   1.000   0.990   0.990   1 DIRECT
+goodwin  R←P                 0    200   1.000   1.000   1.000   1 DIRECT
+goodwin  R←R                 0    200   1.000   0.990   0.990   1 DIRECT
+lorenz   x←x                 0   1000   0.964   0.930   0.897   1 DIRECT
+lorenz   x←y                 0   1000   1.000   1.000   1.000   1 DIRECT
+lorenz   y←x                 0    937   0.962   0.930   0.894   1 DIRECT
+lorenz   y←y                 0   1000   0.881   0.530   0.467   0 UNRESOLVED
+lorenz   y←z                 0    917   0.983   1.000   0.983   1 DIRECT
+lorenz   z←x                 0    823   0.970   0.969   0.939   1 DIRECT
+lorenz   z←y                 0    917   0.936   0.973   0.911   1 DIRECT
+lorenz   z←z                 0   1000   1.000   1.000   1.000   1 DIRECT
+rossler  x←y                 0   1000   1.000   1.000   1.000   1 DIRECT_WEAK
+rossler  x←z                 0   1000   1.000   1.000   1.000   1 DIRECT_WEAK
+rossler  y←x                 0   1000   1.000   1.000   1.000   1 DIRECT
+rossler  y←y                 0   1000   0.999   0.976   0.975   1 DIRECT
+rossler  z←x                 0    127   0.882   1.000   0.882   0 ABSENT
+rossler  z←z                 0    944   0.983   0.926   0.910   1 DIRECT
+
+R1 predictions (seed 0):
+  P1a M←M coverage ≤ 0.2: HOLD  coverage=0.055
+  P1b y←y coverage ≥ 0.9 and cond ≤ 0.6: FAIL  coverage=0.881 cond=0.530
+  P1c M←R and z←x coverage ≥ 0.8 and cond ≥ 0.85: HOLD  M←R cov=0.941 cond=0.938; z←x cov=0.882 cond=1.000
+R1 overall: FALSIFIED
+
+R2. M←M KAN signs with dead zone = 5% of true |J| peak, physical units
+  true |J_MM| peak=0.1  5% thr=0.005
+  encoder ranges M,P,R=[ 1.7195199   3.74585666 13.75339587]
+  seed 0: KAN peak=4.391 own_dz=0.2196 own acc=0.035 cov=0.055 | true-peak dz acc=0.920 cov=0.990 cond=0.929
+  seed 1: KAN peak=3.018 own_dz=0.1509 own acc=0.160 cov=0.190 | true-peak dz acc=0.935 cov=0.995 cond=0.940
+  seed 2: KAN peak=0.897 own_dz=0.04485 own acc=0.945 cov=0.955 | true-peak dz acc=0.970 cov=0.990 cond=0.980
+  seed 3: KAN peak=1.922 own_dz=0.09612 own acc=0.295 cov=0.300 | true-peak dz acc=0.945 cov=0.990 cond=0.955
+  seed 4: KAN peak=3.505 own_dz=0.1752 own acc=0.695 cov=0.705 | true-peak dz acc=0.960 cov=1.000 cond=0.960
+  P2 seed 0 acc≥0.8: HOLD  acc=0.920
+  P2 falsified (acc<0.5): no
+
+R3 metric. (Δt/2)·|Jf|/|f| along trajectory (no Heun training)
+
+  lorenz y←y  dt=0.01001  Δt·max|J|=0.237  (Δt/2)·(max|J|)²=2.806
+    vector (Δt/2)|Jf|/|f|: median=0.0501  p90=0.0777  max=0.1030
+    coupling (Δt/2)|J_ij f_j|/|f_i|: median=0.0050  on GT-active median=0.0050  max=0.0050
+    row i (Δt/2)| (Jf)_i |/|f_i|: median=0.0459  max=304.4149
+    KAN-phys seed0 vector median=0.0508 max=0.1014
+    KAN-phys seed0 coupling median=0.0064 max=0.0328
+
+  rossler z←x  dt=0.1001  Δt·max|J|=2.236  (Δt/2)·(max|J|)²=24.972
+    vector (Δt/2)|Jf|/|f|: median=0.0527  p90=0.1241  max=0.8342
+    coupling (Δt/2)|J_ij f_j|/|f_i|: median=0.2635  on GT-active median=0.1260  max=187.1134
+    row i (Δt/2)| (Jf)_i |/|f_i|: median=0.1320  max=187.7056
+    KAN-phys seed0 vector median=0.0530 max=0.8592
+    KAN-phys seed0 coupling median=0.2009 max=238.4701
+  Heun ablation (P3a/P3b) not run.
+
+R4. ROC AUC of conditional KAN–eq agreement vs structural truth
+  sir S←S: label=1 score=0.5850
+  sir S←I: label=1 score=0.6300
+  sir S←R: label=0 score=0.0000
+  sir I←S: label=1 score=0.5400
+  sir I←I: label=1 score=0.7750
+  sir I←R: label=0 score=0.0000
+  sir R←S: label=0 score=0.0000
+  sir R←I: label=1 score=1.0000
+  sir R←R: label=0 score=0.0000
+  sir AUC=1.000  bootstrap 95% [1.000, 1.000]  (n=9 couplings, 1979 valid resamples)
+  goodwin M←M: label=1 score=0.0526
+  goodwin M←P: label=0 score=0.0000
+  goodwin M←R: label=1 score=0.1364
+  goodwin P←M: label=1 score=0.9900
+  goodwin P←P: label=1 score=0.9900
+  goodwin P←R: label=0 score=0.0000
+  goodwin R←M: label=0 score=0.0000
+  goodwin R←P: label=1 score=1.0000
+  goodwin R←R: label=1 score=0.9900
+  goodwin AUC=1.000  bootstrap 95% [1.000, 1.000]  (n=9 couplings, 1946 valid resamples)
+  rossler x←x: label=0 score=0.4885
+  rossler x←y: label=1 score=1.0000
+  rossler x←z: label=1 score=1.0000
+  rossler y←x: label=1 score=1.0000
+  rossler y←y: label=1 score=0.9750
+  rossler y←z: label=0 score=0.0000
+  rossler z←x: label=1 score=0.6707
+  rossler z←y: label=0 score=0.0000
+  rossler z←z: label=1 score=0.8803
+  rossler AUC=1.000  bootstrap 95% [1.000, 1.000]  (n=9 couplings, 1940 valid resamples)
+  P4 SIR lowest AUC: HOLD  order=[('sir', 1.0), ('goodwin', 1.0), ('rossler', 1.0)]
+
+Not run: R3 Heun ablation, R5 pendulum/Lorenz-96, R6 SIR drop-R.
