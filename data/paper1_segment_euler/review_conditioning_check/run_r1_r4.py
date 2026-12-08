@@ -1,7 +1,4 @@
-"""No-retrain diagnostics for preregistered R1, R2, R3-metric, R4.
-
-Does not train Heun (R3 ablation), pendulum/L96 (R5), or SIR drop-R (R6).
-"""
+"""Diagnostics R1, R2, R3-metric, and R4. Does not retrain models."""
 import csv
 import pickle
 import sys

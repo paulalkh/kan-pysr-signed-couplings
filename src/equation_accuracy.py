@@ -1,14 +1,11 @@
-"""
-Equation accuracy: normalised RMSE between recovered and true RHS along
-the observed trajectory.
+"""Normalised RMSE between recovered and true right-hand sides along a trajectory.
 
-Works across differing functional forms (e.g. Goodwin-Hill Hill vs
-rational approximation): compare numerical RHS values, not expression trees.
+Scores compare numerical RHS values, not expression trees.
 
   nRMSE_i = RMSE(f̂_i(x(t)), f_i(x(t))) / (std(f_i(x(t))) + ε)
 
-Per-variable scores and a mean over variables. Table 2 "Eq. Acc." = 1 − nRMSE
-clipped to [0, 1], or report nRMSE directly — paper should cite this function.
+Per-variable scores and a mean over variables. Equation accuracy is
+max(0, 1 − nRMSE).
 """
 import numpy as np
 import sympy as sp
@@ -29,8 +26,7 @@ def eval_sympy_rhs(expr, states, var_names):
 def nrmse(y_hat, y_true, eps=1e-12, min_scale=None):
     """Normalised RMSE: RMSE / (std(y_true) + eps).
 
-    If std(y_true) is tiny (near-constant RHS), fall back to max(|y_true|, min_scale)
-    so the ratio does not blow up. Benchmarks LV/SIR/GH all have std(f) ≫ 0.
+    If std(y_true) is near zero, fall back to max(|y_true|, min_scale).
     """
     y_hat = np.asarray(y_hat, dtype=float).ravel()
     y_true = np.asarray(y_true, dtype=float).ravel()
@@ -130,7 +126,7 @@ BENCHMARK_TRUE_RHS = {
     'lv': lv_true_rhs,
     'sir': sir_true_rhs,
     'goodwin': goodwin_hill_true_rhs,
-    # Phase 3 chaotic systems
+    # Lorenz and Rössler
     'lorenz': lorenz_true_rhs,
     'rossler': rossler_true_rhs,
 }

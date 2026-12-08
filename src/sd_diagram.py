@@ -1,5 +1,4 @@
-"""
-sd_diagram.py — Stock-flow-auxiliary graph construction and visualization
+"""Stock-flow-auxiliary graph construction and visualization
 for System Dynamics representation of inferred equations.
 
 For each variable:
@@ -131,7 +130,7 @@ def classify_couplings(kan_signs, equations, variable_names):
     for i in range(n_vars):
         for j in range(n_vars):
             ks = kan_signs[(i, j)]['sign']
-            # 'absent' is the Phase-2 / thesis label; 'zero' kept for old pickles
+            # 'absent' is the current label; 'zero' is kept for older pickles
             if ks in ('absent', 'zero'):
                 cat, path = 'absent', None
             elif adj[i, j]:

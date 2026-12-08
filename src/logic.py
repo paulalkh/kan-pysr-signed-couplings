@@ -28,9 +28,8 @@ def check_behavioral_consistency(sd_graph, data_properties, variable_names):
     oscillating = [n for n, p in data_properties.items() if p.get('oscillates')]
     has_neg_loop = {n: False for n in oscillating}
 
-    # Only enumerate cycles when someone oscillates. World3 graphs are nearly
-    # complete digraphs; listing every simple cycle is exponential and useless
-    # when the oscillator list is empty (the BAU 72-minute stall).
+    # Enumerate cycles only when a variable oscillates. On dense graphs
+    # listing every simple cycle is exponential.
     if oscillating:
         still_need = set(oscillating)
         for cycle in nx.simple_cycles(sd_graph):
@@ -69,7 +68,7 @@ def check_equation_behavior(eq, var_idx, var_name, variable_names, states, t, da
     Compares predicted derivatives (lambdified eq on data) against observed
     derivatives (finite differences). Returns dict of bool/None — None means
     "not applicable" (e.g. monotonicity check on a non-monotonic variable)
-    and is NOT counted as a failure.
+    and is not counted as a failure.
     """
     none_result = dict.fromkeys(
         ('sign_agreement', 'monotonicity_match', 'oscillation_match', 'range_plausibility'),

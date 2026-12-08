@@ -5,13 +5,11 @@ import config
 
 
 def compute_sign_fractions(vals, rel_thresh=None, peak=None):
-    """Dead-zoned sign fractions — single source of truth for global and phases.
+    """Dead-zoned sign fractions for the full trajectory and for phase windows.
 
-    Thesis §3.3: present if |J| > rel_thresh * peak, else dead zone.
-    Pass peak= full-trajectory max when summarizing a phase window so the
-    dead zone stays trajectory-global (not window-local).
-
-    Defaults resolve at call time so config overrides (e.g. arbiter sweeps) apply.
+    Present if |J| > rel_thresh * peak, otherwise dead zone. Pass the
+    full-trajectory peak when summarizing a window so the dead zone is
+    not window-local. Defaults are read from config at call time.
     """
     if rel_thresh is None:
         rel_thresh = config.SIGN_DEAD_ZONE
@@ -30,7 +28,7 @@ def compute_sign_fractions(vals, rel_thresh=None, peak=None):
 
 def classify_sign(pos_frac, neg_frac, zero_frac,
                   definite=None, absent_frac=None):
-    """Thesis §3.3: absent if zero_frac > absent_frac; else definite ± or mixed."""
+    """Absent if zero_frac > absent_frac; otherwise definite ± or mixed."""
     if definite is None:
         definite = config.GLOBAL_SIGN_DEFINITE
     if absent_frac is None:
@@ -51,8 +49,7 @@ def detect_phase_boundaries(kan_sign_traj, min_phase_length=None,
 
     Cuts at peaks of the smoothed per-timestep sign-change rate that exceed
     peak_frac * max(smoothed), separated by at least min_phase_length.
-    Unlike thesis-v1 (always the top n_phases-1 peaks), the number of phases
-    is data-dependent; n_phases is only an upper cap on the number of windows.
+    n_phases is an upper cap on the number of windows.
 
     Returns:
         dict of {phase_name: (start, end)} windows, change_rate, smoothed

@@ -3,10 +3,9 @@
 status: post-hoc diagnostic; held-out; not pooled with the five systems
 timestamp_utc: 2026-12-04T03:42:35Z
 git_commit: 074cfb6babba322e53e7d2b65926d64062d2e280
-spec: lorenz96_spec.md frozen before this run. n_vars=8 F=8 n_points=1000.
-no threshold / architecture / operator change after seeing these numbers.
-single fit: PySR 1000, KAN 0. majority is the single run.
-labels: target←source. priors ON (has_self, zero_stable, non_negative).
+spec: lorenz96_spec.md, n_vars=8, F=8, n_points=1000.
+single fit: PySR 1000, KAN 0.
+labels: target←source. selection priors on (has_self, zero_stable, non_negative).
 
 ## noise=0.0
 A_pysr_only TP=32 FP=0 FN=0 P=1.0000 R=1.0000 (n_true=32)

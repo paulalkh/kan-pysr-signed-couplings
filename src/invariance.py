@@ -1,7 +1,7 @@
-"""Invariance across initial conditions (Phase 2 step 5).
+"""Invariance across initial conditions.
 
-Retrain (or reload) benchmark KANs on several ICs; a coupling is invariant
-if it is non-absent under the shared sign rule in every IC environment.
+Retrain or reload KANs on several initial conditions. A coupling is
+invariant if it is non-absent under the shared sign rule in every environment.
 """
 from pathlib import Path
 
@@ -12,7 +12,7 @@ import config
 from encoder import Encoder
 from kan_ode import KANODE, train_kan_ode, train_kan_ode_segments
 from jacobian import compute_kan_jacobian
-# Alternate ICs per benchmark (canonical thesis IC is index 0).
+# Alternate initial conditions (index 0 is the reported trajectory).
 IC_SETS = {
     'lv': [
         dict(x0=1.0, y0=1.0),

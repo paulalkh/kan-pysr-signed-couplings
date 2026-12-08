@@ -1,4 +1,3 @@
-# arbiter.py
 import numpy as np
 
 import config
@@ -6,17 +5,15 @@ import config
 VERDICTS = ('DIRECT', 'DIRECT_WEAK', 'INDIRECT', 'UNRESOLVED',
             'EMERGES', 'FADES', 'ABSENT')
 
-# Pickles written before the cleanup (including the locked thesis results)
-# use the old name for Unresolved.
+# Legacy pickle label for UNRESOLVED.
 _RENAMED = {'SPURIOUS': 'UNRESOLVED', 'spurious': 'unresolved'}
 
 
 def identifiability_flags(states, windows, var_names, collinear_r=None):
-    """Per (i,j) and phase: True if source x_j is nearly collinear with another stock.
+    """Per (i,j) and phase: True if source x_j is nearly collinear with another variable.
 
-    Cheap necessary-condition check for correlational couplings (e.g. nr/pp):
-    if x_j has |corr| > collinear_r with some other x_k in the phase window,
-    the coupling is flagged not identifiable from this trajectory segment.
+    If |corr(x_j, x_k)| exceeds collinear_r in the window, the coupling is
+    flagged as not identifiable from that segment.
     """
     if collinear_r is None:
         collinear_r = config.COLLINEAR_R
@@ -51,11 +48,10 @@ def identifiability_flags(states, windows, var_names, collinear_r=None):
 def compute_verdicts(cl, w_cl, sel_reports, var_names, w_order, sign_comp=None,
                      states=None, windows=None,
                      sign_agree_min=None, sign_conflict_max=None):
-    """Combine classification + phase analysis + sign comparison into verdicts.
+    """Combine classification, phase analysis, and sign comparison into verdicts.
 
-    Phase 2: KAN–equation sign disagreement downgrades DIRECT/DIRECT_WEAK to
-    UNRESOLVED. Collinearity of the source variable marks not_identifiable
-    (cheap necessary condition for confounding; see knockout for a stronger test).
+    Sign disagreement downgrades DIRECT or DIRECT_WEAK to UNRESOLVED.
+    Source collinearity is recorded as a not_identifiable diagnostic.
     """
     if sign_agree_min is None:
         sign_agree_min = config.SIGN_AGREE_MIN
@@ -102,13 +98,8 @@ def compute_verdicts(cl, w_cl, sel_reports, var_names, w_order, sign_comp=None,
                 entry['sign_conflict'] = sc.get('conflict', 0.0)
             if id_flags is not None:
                 per = id_flags[(i, j)]
-                # Raw collinearity of source x_j (always recorded as diagnostic).
-                # Paper-facing not_identifiable applies only when hyp=='direct':
-                # PySR put x_j in f_i, so collinear regressors can fake a coefficient
-                # (nr←pp). INDIRECT has no such term in f_i (mediated path only);
-                # EMERGES/FADES/ABSENT are not trusted symbolic fits. Gating on
-                # hyp (not verdict) keeps the flag on DIRECT downgraded to
-                # UNRESOLVED by sign disagreement.
+                # Collinearity of x_j is always stored. not_identifiable is set
+                # only when the selected equation contains the corresponding term.
                 entry['source_collinear'] = {
                     w: per.get(w, False) for w in w_order
                 }

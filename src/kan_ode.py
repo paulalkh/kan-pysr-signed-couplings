@@ -147,7 +147,6 @@ def train_kan_ode_segments(model, t_train, x_observed_train, seg_len=20,
     start state and scored against the observed window. All windows are
     batched through one odeint call (autonomous system: shared relative
     time grid). Same NaN-abort / best-checkpoint behaviour as train_kan_ode.
-    Phase 3 addition; does not change the frozen whole-trajectory trainer.
     """
     t_np = np.asarray(t_train, dtype=float)
     x_np = np.asarray(x_observed_train, dtype=float)

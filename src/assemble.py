@@ -1,14 +1,10 @@
-"""
+"""Downstream pipeline after equation selection.
+
 Given a trained KAN and the selected equations, compute both Jacobians,
-compare signs, classify couplings (globally and per phase), build the
-dynamic SD graphs, run the behavioral check, and assign verdicts.
-Optionally score the verdicts against a ground-truth Jacobian.
+compare signs, classify couplings, run the behavioural check, and assign
+verdicts. Optionally score verdicts against a ground-truth Jacobian.
 
-Used by run_pipeline (benchmarks), run_pipeline_w3 and runners/run_world3.py.
-Imports torch but never PySR (juliacall conflicts with torch in one process).
-
-KAN Jacobian is in normalized space; equation Jacobian in original units.
-Only signs are compared.
+Imports torch but not PySR.
 """
 from collections import Counter
 
@@ -108,7 +104,7 @@ def assemble(kan_model, states, states_enc, equations, selection_reports,
                                 states=states, windows=windows)
     results['verdicts'] = verdicts
 
-    # 12b. Counterfactual knockout (stretch; stronger than collinearity flag)
+    # 12b. Counterfactual knockout
     if run_knockout:
         print("Step 12b: Counterfactual knockout...")
         run_knockouts(equations, variable_names, t, states, verdicts,

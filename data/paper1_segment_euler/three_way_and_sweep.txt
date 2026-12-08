@@ -92,8 +92,7 @@ Arbiter = DIRECT/DIRECT_WEAK. Counts are coupling-instances (5 seeds).
   pysr       pooled    145    5    0   0.97   1.00
   arbiter    pooled    126    0   19   1.00   0.87
   kan        pooled    132   36   13   0.79   0.91
-  seed0 PySR 29 true couplings; arbiter 25 TP 0 FP is the net cost.
-  Do not headline arbiter precision 1.00 without this row.
+  seed0 PySR 29 true couplings; arbiter 25 TP 0 FP.
 
 ======== N_PHASES cap (seed 0; raw cuts vs after signature merge) ========
   lv       raw n=4 → 4  raw n=12 → 5  merged n=4 → 1  merged n=12 → 1  CAP BINDS

@@ -41,7 +41,7 @@ These projects retain their respective licences and copyrights. Their inclusion 
 
 ## Scope
 
-This repository contains the code and materials associated with Paper 1. It does not contain the separate thesis project, World3 materials, Paper 2 or v3 materials, or the manuscript source files.
+This repository contains the code and materials associated with the paper. It does not include the manuscript source files.
 
 ## Licences
 

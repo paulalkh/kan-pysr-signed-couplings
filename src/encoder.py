@@ -25,34 +25,25 @@ def normalize(data):
     scaled = scaler.fit_transform(data)
     return scaled, scaler
 
-# if irregular values, new values are interpolated to reduce uncertainty
-
 def interpolate_irregular(t, data, n_points=None):
-
     if n_points is None:
-        n_points = len(t)  # same number of points as input
+        n_points = len(t)
 
-    t_regular = np.linspace(t[0], t[-1], n_points) # creating grid for time span
+    t_regular = np.linspace(t[0], t[-1], n_points)
     n_vars = data.shape[1]
-    states_regular = np.zeros((n_points, n_vars)) # empty array
+    states_regular = np.zeros((n_points, n_vars))
 
     for i in range(n_vars):
-        states_regular[:, i] = np.interp(t_regular, t, data[:, i]) # interpolating missing values
+        states_regular[:, i] = np.interp(t_regular, t, data[:, i])
 
     return t_regular, states_regular
 
-#filling in missing values if NaN
 
 def fill_missing(data):
-
-    df = pd.DataFrame(data)      # numpy to pandas
-    
+    df = pd.DataFrame(data)
     df = df.interpolate(method='linear')
     df = df.bfill()
-    
-    result = df.to_numpy()        # pandas to numpy
-
-    return result
+    return df.to_numpy()
 
 class Encoder:
     def __init__(self):

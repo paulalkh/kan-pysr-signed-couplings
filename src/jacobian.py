@@ -1,19 +1,11 @@
-"""
-jacobian.py — Jacobian computation for the 12-variable World3 pipeline.
+"""Jacobian computation.
 
-Three Jacobian sources and an evaluation utility:
-  - compute_kan_jacobian:                KAN-side Jacobian + per-entry sign summary
-  - compute_equation_jacobian_numerical: symbolic Jacobian from PySR equations,
-                                         evaluated numerically along the trajectory
-  - compute_ground_truth_jacobian_12:    perturbation-derived ground-truth Jacobian
-                                         over all 12 World3 state variables
-  - compute_metrics:                     sign-agreement metrics between any two
-                                         Jacobian tensors
-
-Ground truth is computed by perturbing each of the 12 true World3 state variables
-at each timestep and recomputing all auxiliaries and rates in the same order as
-a forward World3 step. This captures the TOTAL derivative through all intermediate
-auxiliaries and table functions — the true structural sensitivity of World3.
+  - compute_kan_jacobian: KAN Jacobian and per-entry sign summary
+  - compute_equation_jacobian_numerical: symbolic Jacobian from selected
+    equations, evaluated along the trajectory
+  - compute_ground_truth_jacobian_12: perturbation Jacobian for a
+    12-variable World3 state (unused by the five-system pipeline)
+  - compute_metrics: sign-agreement metrics between two Jacobian tensors
 """
 
 import numpy as np
@@ -24,7 +16,7 @@ import matplotlib.pyplot as plt
 import config
 
 
-# ── Sign classification (re-export shared thesis §3.3 helpers) ──
+# ── Sign classification ──────────────────────────────────────
 from phase_transitions import compute_sign_fractions, classify_sign  # noqa: E402
 
 

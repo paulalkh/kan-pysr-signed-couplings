@@ -133,25 +133,19 @@ def main():
     lines = [
         "# Paper tables (rebuilt from frozen CSVs)",
         "",
-        "status: post-hoc diagnostic. no new fits.",
-        "headline basis: clean, forward differences, unique-edge, majority >=13/25,",
-        "SIR excluded, 24 true couplings. labels: target←source.",
-        "sources: stage3d/edges_long.csv (headline clean/5%), overnight/jobB (estimators),",
-        "prior_off/edges_long.csv, overnight/jobA (obs 1-4, one PySR seed), lorenz96.",
+        "Rebuilt from frozen CSVs. No new fits.",
+        "Scoring: unique edge (system, source, target), majority >=13/25,",
+        "SIR excluded, 24 true couplings. Labels: target←source.",
+        "Sources: stage3d/edges_long.csv, overnight/jobB, prior_off/edges_long.csv,",
+        "overnight/jobA (obs 1-4, one PySR seed), lorenz96.",
         "",
-        "## Integrators (copied from SourceCode/src/benchmark.py, not memory)",
+        "## Integrators",
         "LV: solve_ivp RK45 rtol=1e-8 atol=1e-8  (generate_lv_data)",
-        "SIR: solve_ivp RK45 rtol=1e-8 atol=1e-8  (generate_sir_data, n_points=200 in runners)",
+        "SIR: solve_ivp RK45 rtol=1e-8 atol=1e-8  (generate_sir_data, n_points=200)",
         "Goodwin-Hill: solve_ivp RK45 rtol=1e-10 atol=1e-10  (generate_goodwin_hill_data)",
         "Lorenz-63: solve_ivp DOP853 rtol=1e-10 atol=1e-10  (generate_lorenz_data)",
         "Rössler: solve_ivp DOP853 rtol=1e-10 atol=1e-10  (generate_rossler_data)",
-        "Lorenz-96 held-out: v3/benchmarks.py DOP853 rtol=1e-10 atol=1e-10 n_vars=8 F=8",
-        "",
-        "## Chaos Focus Issue deadline (checked 2026-12-05)",
-        "In Memory of Professor Erik Bollt: Submission Deadline January 31, 2027",
-        "https://pubs.aip.org/cfp/pages/ebolt2026",
-        "https://publishing.aip.org/publications/journals/special-topics/chaos/",
-        "Chaos Fast Track abstract limit 250 words (AIP author instructions); this paper is a regular/focus article, still check the abstract against 250.",
+        "Lorenz-96 held-out: DOP853 rtol=1e-10 atol=1e-10 n_vars=8 F=8",
         "",
     ]
 
@@ -182,7 +176,7 @@ def main():
             f"R={u['majority_recall']:.4f} ({r2})  source={source}"
         )
 
-    lines.append("## Headline: clean, forward, 25 fits (stage3d)")
+    lines.append("## Clean, forward, 25 fits (stage3d)")
     for rule in HEADLINE_RULES:
         u = block_from_edges(stage3d, rule, "noise", "0.0", 13)
         add_u("headline_clean_forward", 0.0, rule, u, "stage3d/edges_long.csv noise=0")
@@ -194,7 +188,7 @@ def main():
         add_u("n0050_forward", 0.05, rule, u, "stage3d/edges_long.csv noise=0.05")
     lines.append("")
 
-    lines.append("## Derivative estimators, clean, 25 fits (jobB). Always say clean.")
+    lines.append("## Derivative estimators, clean, 25 fits (jobB)")
     for est in ("forward_clean", "central_clean", "analytic_clean"):
         lines.append(f"### {est}")
         for rule in HEADLINE_RULES:
@@ -228,7 +222,7 @@ def main():
         lines.append("")
 
     lines.append("## Job A confirmatory: 5% obs 1-4, KAN 0-2, PySR 1000 only, majority >=7/12")
-    lines.append("Not the headline 25-fit table. One PySR seed.")
+    lines.append("Confirmatory table (12 fits, one PySR seed), not the 25-fit scoring.")
     for sel in ("prior_on", "prior_off"):
         lines.append(f"### {sel}")
         for rule in HEADLINE_RULES:
@@ -261,7 +255,7 @@ def main():
             )
             lines.append(f"  FP: {'; '.join(fps) if fps else '(none)'}")
             lines.append(f"  FN: {'; '.join(fns) if fns else '(none)'}")
-        lines.append("no false candidates under PySR-only or persistence; does not test discrimination.")
+        lines.append("No false candidates under PySR-only or persistence.")
         lines.append("")
 
     lines.append("## Lotka-Volterra coefficients vs truth 1.5, 3")
@@ -278,13 +272,14 @@ def main():
             f"{est} n={len(recs)} alpha mean={sum(alphas)/len(alphas):.6g} "
             f"gamma mean={sum(gammas)/len(gammas):.6g}"
         )
-    lines.append("H11 coefficients: central_clean moves toward 1.5 and 3. Edge set is not unchanged (see central_clean vs forward_clean A).")
+    lines.append("central_clean means move toward the true coefficients 1.5 and 3.")
+    lines.append("The selected edge set is not identical to forward_clean (see PySR-only).")
     lines.append("")
 
-    lines.append("## Numbers to put next to each other in the paper (clean, forward, 24 couplings)")
+    lines.append("## Summary (clean, forward, 24 couplings)")
     lines.append("PySR-only 0.96/1.00; persistence 1.00/0.92; arbiter 1.00/0.83; oracle PySR-only 1.00/1.00.")
-    lines.append("Do not use 0.87/0.97 (those are the 29-coupling SIR-included figures).")
-    lines.append("Say clean. 5% central is a different table (arbiter R=0.79; PySR loses x←z).")
+    lines.append("Pooled 0.87/0.97 includes SIR (29 couplings) and is not the reported scoring.")
+    lines.append("5% central is a separate table (arbiter R=0.79; PySR loses x←z).")
     lines.append("")
 
     write_csv(

@@ -5,15 +5,14 @@ derivative target of an ODE pipeline.
 Instead of lagged x_i(t+1), the target is the finite-difference derivative
 dx_i/dt(t) (same target PySR fits), and candidate drivers are x_j(t) at the
 same time. The oCSE parent set of dx_i/dt is then the set of variables f_i
-depends on — i.e. the DIRECT hypothesis, estimated model-free.
+depends on, estimated without assuming an equation form.
 
-Estimator: KSG / Frenzel-Pompe kNN conditional mutual information.
-Significance: surrogate test on the candidate driver. iid shuffling is wrong
-for smooth deterministic trajectories (it destroys autocorrelation); default
-is AAFT (amplitude-adjusted Fourier transform) which preserves the amplitude
-distribution and the linear autocorrelation of x_j.
+Estimator: KSG / Frenzel–Pompe kNN conditional mutual information.
+Significance uses AAFT surrogates of the candidate driver, which preserve
+amplitude and linear autocorrelation. Independent shuffling is not used,
+because it destroys autocorrelation on smooth deterministic trajectories.
 
-Reported diagnostic only — does not alter arbiter verdicts.
+Diagnostic only; does not alter arbiter verdicts.
 """
 import numpy as np
 from scipy.spatial import cKDTree

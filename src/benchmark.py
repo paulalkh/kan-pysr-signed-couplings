@@ -124,8 +124,8 @@ def generate_goodwin_hill_data(a=1.0, b=0.1, c=0.5, d=0.1, e=0.5, f=0.1,
     return data.t, states
 
 #########################################################################################################
-# Chaotic benchmarks (Phase 3; not part of the paper1-algorithm freeze).
-# Both are integrated through a burn-in so the kept window lies on the attractor.
+# Chaotic benchmarks. Integrated through a burn-in so the kept window
+# lies on the attractor.
 
 def lorenz(t, y, sigma, rho, beta):
     x, yy, z = y

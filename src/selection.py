@@ -1,20 +1,13 @@
-"""
-Logic-guided equation selection from PySR Pareto fronts.
+"""Logic-guided equation selection from PySR Pareto fronts.
 
-Two presets, matching the thesis runs:
-
-  'benchmark'  structural checks only (has_self, zero_stable, non_negative);
-               one Pareto front per variable;
+  'benchmark'  structural checks only (self-dependence, zero-stability,
+               non-negativity); one Pareto front per variable;
                sort by (n_fail, -score / complexity)
-  'world3'     structural + behavioral checks (logic.check_equation_behavior);
-               Pareto fronts from several PySR seeds pooled per variable;
-               sort by (n_fail, complexity, loss)
+  'world3'     structural and behavioral checks; Pareto fronts pooled
+               across PySR seeds; sort by (n_fail, complexity, loss)
 
-Candidates above max_complexity are discarded before sorting. A check that
-returns None (undecidable) does not count as a failure.
-
-Needs only sympy and objects exposing PySR's `equations_` / `sympy(index)`,
-so it never imports PySR or torch itself.
+Candidates above max_complexity are discarded. A check that returns None
+does not count as a failure. This module does not import PySR or torch.
 """
 import sympy as sp
 

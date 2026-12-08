@@ -1,15 +1,12 @@
-"""
-PySR fitting on raw finite differences.
+"""PySR fitting on forward finite differences.
 
 Presets (iterations in config.PYSR_ITERATIONS):
-  'benchmark'  200 iterations (thesis: results/pysr_{lv,sir,gw}_std_*.pkl, unseeded)
-  'world3'     500 iterations (thesis: results/pysr_multiseed_seed*_*.pkl)
+  'benchmark'  200 iterations
+  'world3'     500 iterations
 
-With a seed the fit is deterministic and single-threaded
-(config.PYSR_DETERMINISTIC), so it can be reproduced exactly.
-
-PySR (juliacall) must not share a process with torch: import this module
-only in processes that do not import kan_ode / assemble / pipeline.
+A seeded fit is deterministic and single-threaded (config.PYSR_DETERMINISTIC).
+Do not import this module in the same process as kan_ode, assemble, or pipeline:
+PySR's juliacall backend conflicts with torch.
 """
 import numpy as np
 

@@ -1,16 +1,10 @@
-"""
-Neurosymbolic structural inference pipeline.
+"""Neurosymbolic structural inference pipeline.
 
-Chain A: Data → Encode → KAN-ODE → Temporal Jacobian → Sign trajectories
-Chain B: Data → PySR → Logic-guided selection → Equation graph/Jacobian
+KAN-ODE and PySR are fitted to the same trajectory. assemble.py compares
+their Jacobians, classifies couplings, and issues verdicts.
 
-Combined: coupling classification + phase analysis + behavioral check → verdicts
-(steps 3 and 6-13 live in assemble.py, shared with the World3 pipeline).
-Paper-facing graphs use equation-primary signed interactions (see v1_1/),
-not the historical static stock-flow diagram as the principal product.
-
-KAN Jacobian is in normalized space; equation Jacobian in original units.
-Only signs are compared (scale-invariant).
+The KAN Jacobian is in normalised space; the equation Jacobian is in
+physical units. Only signs are compared.
 """
 import torch
 import pickle

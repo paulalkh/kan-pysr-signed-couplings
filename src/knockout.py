@@ -1,8 +1,7 @@
-"""Counterfactual term-knockout on the fitted symbolic model (Phase 2 stretch).
+"""Counterfactual term-knockout on the fitted symbolic model.
 
 This is not an intervention on the true system. Integrate the selected
-equations with x_j zeroed in f_i and compare the x_i trajectory of the
-fitted model.
+equations with x_j set to zero in f_i and compare the x_i trajectory.
 """
 import numpy as np
 import sympy as sp
@@ -10,8 +9,7 @@ from scipy.integrate import solve_ivp
 
 import config
 
-# One Lyapunov time on the Paper 1 attractor windows
-# (Lorenz T=10 ≈ 9 t_L; Rössler T=100 ≈ 7 t_L — changelog).
+# One Lyapunov time on the recorded attractor windows.
 LYAPUNOV_TIME = {'lorenz': 1.1, 'rossler': 14.3}
 
 
