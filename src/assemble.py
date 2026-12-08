@@ -1,6 +1,4 @@
 """
-Shared downstream pipeline: everything after equation selection.
-
 Given a trained KAN and the selected equations, compute both Jacobians,
 compare signs, classify couplings (globally and per phase), build the
 dynamic SD graphs, run the behavioral check, and assign verdicts.
@@ -10,7 +8,7 @@ Used by run_pipeline (benchmarks), run_pipeline_w3 and runners/run_world3.py.
 Imports torch but never PySR (juliacall conflicts with torch in one process).
 
 KAN Jacobian is in normalized space; equation Jacobian in original units.
-Only signs are compared (scale-invariant).
+Only signs are compared.
 """
 from collections import Counter
 
