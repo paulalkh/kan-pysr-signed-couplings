@@ -1,0 +1,46 @@
+
+=== lv  (k=5, alpha=0.05, n_surr=100, surrogate=local, deriv=central, noise=0.0) ===
+  coupling   truth  oCSE  PySR   KAN   CMI|rest  note
+  --------------------------------------------------------------
+  prey←prey   True  True  True  True     0.8257  
+  prey←predator  True  True  True  True     0.7804  
+  predator←prey  True  True  True  True     0.7296  
+  predator←predator  True  True  True  True     0.8057  
+  oCSE skeleton vs truth: TP=4 FP=0 FN=0  P=1.00 R=1.00
+
+=== sir  (k=5, alpha=0.05, n_surr=100, surrogate=local, deriv=central, noise=0.0) ===
+  coupling   truth  oCSE  PySR   KAN   CMI|rest  note
+  --------------------------------------------------------------
+  S←S         True  True  True  True     0.0009  
+  S←I         True  True  True  True     0.3712  
+  S←R        False False False  True     0.0222  KAN FP
+  I←S         True False  True  True     0.0027  oCSE miss
+  I←I         True  True  True  True     0.3769  
+  I←R        False  True False  True     0.0262  oCSE FP | KAN FP
+  R←S        False False False  True     0.0000  KAN FP
+  R←I         True  True  True  True     0.5566  
+  R←R        False False False  True     0.0000  KAN FP
+  oCSE skeleton vs truth: TP=4 FP=1 FN=1  P=0.80 R=0.80
+
+=== goodwin  (k=5, alpha=0.05, n_surr=100, surrogate=local, deriv=central, noise=0.0) ===
+  coupling   truth  oCSE  PySR   KAN   CMI|rest  note
+  --------------------------------------------------------------
+  M←M         True False  True  True     0.0221  oCSE miss
+  M←P        False  True False  True     0.0332  oCSE FP | KAN FP
+  M←R         True  True  True  True     0.0428  
+  P←M         True  True  True  True     0.1463  
+  P←P         True  True  True  True     0.0291  
+  P←R        False False False  True     0.0658  KAN FP
+  R←M        False False False  True     0.0672  KAN FP
+  R←P         True  True  True  True     0.1638  
+  R←R         True  True  True  True     0.2096  
+  oCSE skeleton vs truth: TP=5 FP=1 FN=1  P=0.83 R=0.83
+
+  P←R: oCSE parent=False  CMI|rest=0.0658  (KAN present=True, truth=False)
+  M←R: oCSE parent=True  CMI|rest=0.0428  (KAN present=True, PySR term=True, truth=True)
+  M←M: oCSE parent=False  CMI|rest=0.0221  (KAN present=True, truth=True)
+
+=== summary ===
+  lv       TP=4 FP=0 FN=0  P=1.00 R=1.00
+  sir      TP=4 FP=1 FN=1  P=0.80 R=0.80
+  goodwin  TP=5 FP=1 FN=1  P=0.83 R=0.83
