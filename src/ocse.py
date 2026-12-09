@@ -179,7 +179,7 @@ def derivative_target(t, states, deriv='forward', true_rhs=None):
     raise ValueError(deriv)
 
 
-def ocse_parents(X, y, k=5, alpha=0.05, n_surr=200, surrogate='aaft',
+def ocse_parents(X, y, k=5, alpha=0.05, n_surr=100, surrogate='aaft',
                  include=None, seed=0, verbose=False, label=''):
     """
     Greedy forward (aggregative) + backward (progressive) oCSE for one target.
@@ -233,7 +233,7 @@ def ocse_parents(X, y, k=5, alpha=0.05, n_surr=200, surrogate='aaft',
     return {'parents': sorted(S), 'cmi': cmi_rec, 'pval': p_rec, 'trace': trace}
 
 
-def ocse_adjacency(t, states, k=5, alpha=0.05, n_surr=200, surrogate='aaft',
+def ocse_adjacency(t, states, k=5, alpha=0.05, n_surr=100, surrogate='aaft',
                    seed=0, verbose=False, var_names=None,
                    deriv='forward', true_rhs=None):
     """

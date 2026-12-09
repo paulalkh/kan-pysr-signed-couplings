@@ -6,8 +6,11 @@ BENCHMARK_PYSR_SEED = 1000
 # ── KAN-ODE ─────────────────────────────────────────────────
 KAN_GRID = 5                    # spline grid size
 KAN_SPLINE_ORDER = 3
+KAN_HIDDEN = 20                 # paper freeze; pipeline default
 TRAIN_EPOCHS = 5000
 TRAIN_LR = 0.01
+SEGMENT_LEN = 20                # chaotic / Lorenz-96 KAN windows
+SEGMENT_STRIDE = 2
 LR_STEP_SIZE = 1000             # StepLR: halve the learning rate every 1000 epochs
 LR_GAMMA = 0.5
 GRAD_CLIP_NORM = 1.0

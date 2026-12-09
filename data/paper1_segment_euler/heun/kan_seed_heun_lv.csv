@@ -1,0 +1,7 @@
+system,noise,kan_seed,obs_seed,method,lr,tp,fp,fn,precision,recall,n_direct,n_direct_weak,n_pos,best_loss,final_loss,aborted,n_epochs,verdicts,gt_rule_recall,gt_rule_tp,note
+lv,0.0,frozen,—,—,—,4,0,0,1.0,1.0,4,0,4,,,,,,,,baseline pickle
+lv,0.0,0,0,heun,0.01,4,0,0,1.0,1.0,4,0,4,4.046783601552306e-07,4.046783601552306e-07,False,5000,prey<-prey=DIRECT;prey<-predator=DIRECT;predator<-prey=DIRECT;predator<-predator=DIRECT,1.0,4,
+lv,0.0,1,0,heun,0.01,4,0,0,1.0,1.0,4,0,4,6.330776045615494e-07,6.330776045615494e-07,False,5000,prey<-prey=DIRECT;prey<-predator=DIRECT;predator<-prey=DIRECT;predator<-predator=DIRECT,1.0,4,
+lv,0.0,2,0,heun,0.01,4,0,0,1.0,1.0,4,0,4,3.5194409520045156e-07,3.5194409520045156e-07,False,5000,prey<-prey=DIRECT;prey<-predator=DIRECT;predator<-prey=DIRECT;predator<-predator=DIRECT,1.0,4,
+lv,0.0,3,0,heun,0.01,4,0,0,1.0,1.0,4,0,4,5.695770255442767e-07,5.695770255442767e-07,False,5000,prey<-prey=DIRECT;prey<-predator=DIRECT;predator<-prey=DIRECT;predator<-predator=DIRECT,1.0,4,
+lv,0.0,4,0,heun,0.01,4,0,0,1.0,1.0,4,0,4,2.8062885348845157e-07,2.8062885348845157e-07,False,5000,prey<-prey=DIRECT;prey<-predator=DIRECT;predator<-prey=DIRECT;predator<-predator=DIRECT,1.0,4,

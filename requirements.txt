@@ -6,8 +6,7 @@ torch
 torchdiffeq
 pysr
 networkx
-networkx
-git+https://github.com/Blealtan/efficient-kan.git
-
 pandas
 scikit-learn
+git+https://github.com/Blealtan/efficient-kan.git
+pysindy

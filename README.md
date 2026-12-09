@@ -1,56 +1,89 @@
-# KAN–PySR Signed Couplings
+# KAN–PySR signed couplings
 
-Research code and benchmark results accompanying the paper *Signed Structural Inference in Nonlinear Dynamical Systems Using
-Kolmogorov–Arnold Networks and Symbolic Regression*.
+Frozen pipeline and results for *Signed Structural Inference in Nonlinear Dynamical Systems Using Kolmogorov–Arnold Networks and Symbolic Regression*.
 
-## Repository contents
+Protocol: Euler segments of length 20 / stride 2 on chaotic systems, hidden width 20, 5000 epochs, learning rate 0.01, PySR seed 1000, KAN seeds 0–4. Recovered means arbiter `DIRECT` or `DIRECT_WEAK` only.
 
-### Code
+## Setup
 
-The repository contains the frozen pipeline modules used in the paper:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-- `arbiter`
-- `assemble`
-- `benchmark`
-- `config`
-- `encoder`
-- `jacobian`
-- `kan_ode`
-- `knockout`
-- `logic`
-- `phase_transitions`
-- `pipeline`
-- `selection`
-- `symbolic_regr`
+PySR needs Julia. Do not import `symbolic_regr` in the same process as `kan_ode` or `pipeline`.
 
-It also includes the small helper modules imported by these components, `requirements.txt`, and the script used to rebuild the paper tables.
+## Inspect frozen output
 
-### Data and results
+No retraining. Each five-system pickle is `{system}_ks{seed}.pkl` under `data/paper1_segment_euler/`.
 
-The repository contains:
+```bash
+python scripts/inspect_system.py lv
+python scripts/inspect_system.py sir --seed 3
+python scripts/inspect_system.py goodwin
+python scripts/inspect_system.py lorenz
+python scripts/inspect_system.py rossler
+python scripts/inspect_system.py lorenz96
+```
 
-- `paper1_segment_euler` pickle and CSV files
-- Paper tables
-- Lorenz–96 overnight tables
-- Publication figures
+Deposited tables (not overwritten by the rerun scripts):
 
-## Third-party dependencies
+| What | Where |
+| --- | --- |
+| Frozen pickles, three-way, sign trajectories | `data/paper1_segment_euler/` |
+| oCSE logs (local, k=5, 100 surrogates) | `data/paper1_segment_euler/ocse/` |
+| Heun KAN seeds | `data/paper1_segment_euler/heun/` |
+| Job B derivative estimators | `data/overnight/jobB/results.md` |
+| Lorenz-96 held-out | `data/overnight/lorenz96/` |
+| Headline 25-fit grid | `data/stage3d/edges_long.csv` |
+| Publication figures | `figures/` |
 
-The pipeline depends on third-party software, including PySR, NumPy, SciPy, SymPy, PyTorch, Matplotlib, NetworkX, and `efficient-kan`.
+Rebuild the pooled P/R tables from those CSVs:
 
-These projects retain their respective licences and copyrights. Their inclusion as dependencies does not transfer ownership to this repository.
+```bash
+python data/paper_tables/rebuild_paper_tables.py
+```
 
-## Scope
+## Rerun diagnostics (no KAN/PySR fit)
 
-This repository contains the code and materials associated with the paper. It does not include the manuscript source files.
+Writes to `./runs/`. The files in `data/` stay as the paper record.
 
-## Licences
+```bash
+python scripts/run_three_way.py
+python scripts/run_sign_trajectory_gt.py
+python scripts/run_knockouts.py
+python scripts/run_ocse.py --surrogate local --n-surr 100 --deriv forward
+python scripts/run_sindy.py          # needs pysindy
+```
 
-- **Code:** MIT License
-- **Data and documentation:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+Paper oCSE headline: Goodwin `P←R` absent, `M←R` present, local permutation, k=5, 100 surrogates, forward differences.
 
-Code copyright:
+## Refit the pipeline
 
-Copyright (c) 2026 P. Kordes
+Hours per system at 5000 epochs. Outputs go to `./runs/`.
 
-See `LICENSE` and `LICENSE-DATA` for the complete licence texts.
+```bash
+python scripts/run_pipeline.py --systems lv --train-kan
+python scripts/run_pipeline.py --systems lorenz --train-kan
+python scripts/run_pipeline.py --systems lorenz96 --train-kan
+python scripts/run_heun.py --systems goodwin --kan-seeds 0 1 2 3 4
+python scripts/run_pipeline.py --systems lorenz rossler --fit-pysr
+python scripts/run_prior_off.py --systems lorenz rossler
+```
+
+Job B (forward / central / exact RHS, 25 fits) is summarised in `data/overnight/jobB/results.md`. The raw fits are not deposited. A full rerun is the same freeze with `--method euler` and a changed derivative target in `src/symbolic_regr.py` (`finite_differences`).
+
+## Source
+
+| Module | Role |
+| --- | --- |
+| `pipeline`, `assemble`, `arbiter` | fit load, Jacobians, verdicts |
+| `kan_ode` | KAN-ODE, Euler and Heun |
+| `symbolic_regr`, `selection` | PySR fit and stock-selection priors |
+| `benchmark`, `systems` | LV, SIR, Goodwin, Lorenz, Rössler, Lorenz-96 |
+| `ocse` | KSG oCSE diagnostic |
+| `knockout` | fitted-equation knockouts (run, not reported) |
+| `config` | freeze constants |
+
+This repository does not include the manuscript.

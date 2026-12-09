@@ -122,11 +122,24 @@ def rossler_true_rhs(states, a=0.2, b=0.2, c=5.7):
     return np.column_stack([-y - z, x + a * y, b + z * (x - c)])
 
 
+def lorenz96_true_rhs(states, forcing=8.0):
+    states = np.asarray(states)
+    n_vars = states.shape[1]
+    out = np.empty_like(states, dtype=float)
+    for i in range(n_vars):
+        out[:, i] = (
+            (states[:, (i + 1) % n_vars] - states[:, (i - 2) % n_vars])
+            * states[:, (i - 1) % n_vars]
+            - states[:, i] + forcing
+        )
+    return out
+
+
 BENCHMARK_TRUE_RHS = {
     'lv': lv_true_rhs,
     'sir': sir_true_rhs,
     'goodwin': goodwin_hill_true_rhs,
-    # Lorenz and Rössler
     'lorenz': lorenz_true_rhs,
     'rossler': rossler_true_rhs,
+    'lorenz96': lorenz96_true_rhs,
 }

@@ -10,7 +10,7 @@ import config
 
 class KANODE(nn.Module):
 
-    def __init__(self, n_vars, hidden=8, grid=config.KAN_GRID,
+    def __init__(self, n_vars, hidden=config.KAN_HIDDEN, grid=config.KAN_GRID,
                  k=config.KAN_SPLINE_ORDER, hybrid=False):
         super().__init__()
         self.hybrid = hybrid

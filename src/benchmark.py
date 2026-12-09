@@ -1,10 +1,5 @@
 import numpy as np
-import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
-from scipy.integrate import odeint
-import os
-import pandas as pd
-import numpy as np
 
 #########################################################################################################
 '''All benchmark generators '''
@@ -53,7 +48,7 @@ def sir(t, y, beta, gamma, N = 1000):
 # beta = contact rate
 # gamma = mean recovery rate
 
-def generate_sir_data(N=1000, beta = 0.4, gamma = 0.1, x0=999, y0=1, z0=0, t_start=0, t_end=50, n_points=50, noise_std=0.0):
+def generate_sir_data(N=1000, beta = 0.4, gamma = 0.1, x0=999, y0=1, z0=0, t_start=0, t_end=50, n_points=200, noise_std=0.0):
     
     t_span = (t_start, t_end)
     t_eval = np.linspace(t_start, t_end, n_points)
@@ -72,36 +67,6 @@ def generate_sir_data(N=1000, beta = 0.4, gamma = 0.1, x0=999, y0=1, z0=0, t_sta
     
     return data.t, states
 
-#########################################################################################################
-
-def van_der_pol(t,y,mu):
-    x, y_dot = y
-    dxdt = y_dot
-    dydt = mu *(1 - x**2)*y_dot - x
-    return [dxdt, dydt]
-
-
-def generate_vdp_data(mu=2.0, x0=2.0, y0=0.0, t_start = 0, t_end = 30, n_points = 500, noise_std = 0.0):
-
-    t_span = (t_start, t_end)
-    t_eval = np.linspace(t_start, t_end, n_points)
-    y0_vec = [x0, y0]
-    
-    data = solve_ivp(van_der_pol, t_span, y0_vec,
-                        args=(mu,),
-                        t_eval=t_eval, method='RK45',
-                        rtol=1e-8, atol=1e-8)
-    
-    states = data.y.T  # shape (n_points, 2)
-    
-    if noise_std > 0:
-        states = states + np.random.normal(0, noise_std, states.shape)
-        
-    return data.t, states
-    
-#########################################################################################################
-
-    
 def goodwin_hill(t, y, a, b, c, d, e, f, K, n):
     M, P, R = y
     dMdt = a / (K**n + R**n) - b * M
@@ -162,33 +127,6 @@ def generate_rossler_data(a=0.2, b=0.2, c=5.7, x0=1.0, y0=1.0, z0=1.0,
     if noise_std > 0:
         states = states + np.random.normal(0, noise_std, states.shape)
     return t_eval, states
-
-
-def vanderpol(t, y, mu):
-    x, v = y
-    return [v, mu * (1.0 - x * x) * v - x]
-
-
-def generate_vanderpol_data(mu=1.0, x0=2.0, y0=0.0, t_start=0.0, t_end=25.0,
-                            n_points=200):
-    """Van der Pol oscillator. Not used to set any arbiter rule."""
-    t_eval = np.linspace(t_start, t_end, n_points)
-    data = solve_ivp(vanderpol, (t_start, t_end), [x0, y0], args=(mu,),
-                     t_eval=t_eval, method='RK45', rtol=1e-8, atol=1e-8)
-    return data.t, data.y.T
-
-
-def vanderpol_ground_truth_jacobian(states_raw, mu=1.0):
-    """J = [[0, 1], [-2 mu x y - 1, mu (1 - x^2)]]."""
-    n = len(states_raw)
-    gt = np.zeros((n, 2, 2))
-    for k in range(n):
-        x, y = states_raw[k]
-        gt[k] = [
-            [0.0, 1.0],
-            [-2.0 * mu * x * y - 1.0, mu * (1.0 - x * x)],
-        ]
-    return gt
 
 
 def lorenz_ground_truth_jacobian(states_raw, sigma=10.0, rho=28.0, beta=8.0 / 3.0):
@@ -257,3 +195,49 @@ def goodwin_hill_ground_truth_jacobian(states_raw, a=1.0, b=0.1, c=0.5, d=0.1,
             [0,    e,   -f]
         ]
     return gt_jac
+
+
+def lorenz96_rhs(t, state, forcing=8.0):
+    del t
+    state = np.asarray(state)
+    n_vars = state.size
+    return np.array([
+        (state[(i + 1) % n_vars] - state[(i - 2) % n_vars]) * state[(i - 1) % n_vars]
+        - state[i] + forcing
+        for i in range(n_vars)
+    ])
+
+
+def generate_lorenz96_data(n_vars=8, forcing=8.0, burn_in=20.0, duration=10.0,
+                           n_points=1000):
+    """Held-out Lorenz-96 (paper spec: n_vars=8, F=8, burn-in 20, duration 10)."""
+    initial = np.full(n_vars, forcing, dtype=float)
+    initial[0] += 0.01
+    retained_t = np.linspace(0.0, duration, n_points)
+    result = solve_ivp(
+        lorenz96_rhs,
+        (0.0, burn_in + duration),
+        initial,
+        args=(forcing,),
+        t_eval=retained_t + burn_in,
+        method='DOP853',
+        rtol=1e-10,
+        atol=1e-10,
+    )
+    if not result.success:
+        raise RuntimeError(result.message)
+    return retained_t, result.y.T
+
+
+def lorenz96_ground_truth_jacobian(states):
+    states = np.asarray(states)
+    n_steps, n_vars = states.shape
+    jacobian = np.zeros((n_steps, n_vars, n_vars), dtype=float)
+    for i in range(n_vars):
+        jacobian[:, i, i] = -1.0
+        jacobian[:, i, (i + 1) % n_vars] = states[:, (i - 1) % n_vars]
+        jacobian[:, i, (i - 2) % n_vars] = -states[:, (i - 1) % n_vars]
+        jacobian[:, i, (i - 1) % n_vars] = (
+            states[:, (i + 1) % n_vars] - states[:, (i - 2) % n_vars]
+        )
+    return jacobian

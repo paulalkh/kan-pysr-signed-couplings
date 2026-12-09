@@ -18,7 +18,7 @@ import config
 
 def run_pipeline(t, states, variable_names, n_vars,
                  pretrained_model_path=None, pretrained_pysr_paths=None,
-                 hidden=10, hybrid=False,
+                 hidden=config.KAN_HIDDEN, hybrid=False,
                  n_epochs=config.TRAIN_EPOCHS, lr=config.TRAIN_LR,
                  kan_seed=config.KAN_SEED,
                  windows=None, max_complexity=config.MAX_COMPLEXITY,
