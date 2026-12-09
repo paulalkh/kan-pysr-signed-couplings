@@ -1,6 +1,7 @@
-# KAN–PySR Signed Structure
+# KAN–PySR Signed Couplings
 
-Research code and benchmark results accompanying the paper *Kolmogorov–Arnold Networks and Symbolic Regression for Signed Structural Inference in Nonlinear ODEs*.
+Research code and benchmark results accompanying the paper *Signed Structural Inference in Nonlinear Dynamical Systems Using
+Kolmogorov–Arnold Networks and Symbolic Regression*.
 
 ## Repository contents
 
