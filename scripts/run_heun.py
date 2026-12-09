@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Retrain KAN with Heun; reuse frozen PySR equations from seed-0 pickles.
 
-Paper check: Goodwin M←M 1/5 Euler → 5/5 Heun; Lorenz y←y UNRESOLVED 5/5;
+Paper results: Goodwin M←M 1/5 Euler → 5/5 Heun; Lorenz y←y UNRESOLVED 5/5;
 Rössler z←x ABSENT 5/5.
 
 Usage:

@@ -57,7 +57,7 @@ python scripts/run_ocse.py --surrogate local --n-surr 100 --deriv forward
 python scripts/run_sindy.py          # needs pysindy
 ```
 
-Paper oCSE headline: Goodwin `P←R` absent, `M←R` present, local permutation, k=5, 100 surrogates, forward differences.
+Paper results: Goodwin `P←R` absent, `M←R` present, local permutation, k=5, 100 surrogates, forward differences.
 
 ## Refit the pipeline
 
